@@ -75,6 +75,10 @@ class Editor:
     def run(self):
         return run_document(self.document())
 
+    def diagnose(self):
+        from examples.scenario.step_diagnostics import diagnose_unified
+        return diagnose_unified(self.document(), scenario=f"editor-{self.device}")
+
 
 def build_window(root, tk, ttk, dialogs, messages):
     root.title('FixtureKit Studio | Scenario editor (experimental)')

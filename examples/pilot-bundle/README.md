@@ -43,7 +43,7 @@ python -m iot_fixturekit.har_replay \
 Generate a self-contained offline HTML report (no network requests, no JavaScript):
 
 ```bash
-python -m examples.studio.render_report json-report.json har-report.json > studio-report.html
+python -m examples.studio.step_diagnostics_view json-report.json har-report.json > studio-report.html
 ```
 
 Open `studio-report.html` in any browser. See [STUDIO_GUIDE.md](STUDIO_GUIDE.md) for details.

@@ -5,7 +5,6 @@ from pathlib import Path
 
 from iot_fixturekit import FixtureError
 from iot_fixturekit.cli import read_json
-from iot_fixturekit.diagnostics import build_step_record, finalize_report
 from examples.diff.compare import compare_synthetic
 from examples.scenario.offline_regression import (
     REQUEST, SWITCH_REQUEST, OrderedReplay, load_manifest, manifest_device,
@@ -64,6 +63,7 @@ def diagnose(document, reader=None):
 
 def diagnose_unified(document, reader=None, *, scenario="synthetic-scenario"):
     """Return a unified Studio-compatible step-diagnostics report."""
+    from iot_fixturekit.diagnostics import build_step_record, finalize_report
     legacy = diagnose(document, reader=reader)
     steps = []
     for item in legacy["steps"]:

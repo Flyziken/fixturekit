@@ -9,12 +9,11 @@ import sys
 
 if __package__:
     from . import compatibility_view as compatibility
-    from . import kasa_view, chaos_view, step_diagnostics_view
+    from . import kasa_view, chaos_view
 else:
     import compatibility_view as compatibility
     import kasa_view
     import chaos_view
-    import step_diagnostics_view
 
 MAX_BYTES = 65536
 MAX_REPORTS = 32
@@ -92,8 +91,6 @@ def is_chaos(report):
 
 
 def validate_any(report):
-    if step_diagnostics_view.is_step_diagnostics(report):
-        return step_diagnostics_view.validate(report)
     if is_chaos(report):
         return chaos_view.validate(report)
     if type(report) is dict and "consumer" in report:
@@ -102,16 +99,12 @@ def validate_any(report):
 
 
 def report_title(report):
-    if step_diagnostics_view.is_step_diagnostics(report):
-        return step_diagnostics_view.title(report)
     if is_chaos(report):
         return chaos_view.TITLES[report["scenario"]]
     return consumer_view(report).TITLE if "consumer" in report else SCENARIOS[report["scenario"]]
 
 
 def report_counts(report):
-    if step_diagnostics_view.is_step_diagnostics(report):
-        return step_diagnostics_view.counts(report)
     if is_chaos(report):
         return chaos_view.counts(report)
     if "consumer" in report:
@@ -157,8 +150,6 @@ def read_report(path):
 
 
 def report_section(report, index=1):
-    if step_diagnostics_view.is_step_diagnostics(report):
-        return step_diagnostics_view.section(report, index, metric_cards)
     if is_chaos(report):
         return chaos_view.section(report, index, metric_cards)
     if "consumer" in report:
@@ -197,18 +188,6 @@ def metric_cards(counts):
 
 def attention_details(report):
     """Fixed vocabulary only; callers have validated the report."""
-    if step_diagnostics_view.is_step_diagnostics(report):
-        first = report.get("first_failing_step")
-        failing_steps = [s for s in report["steps"] if s["status"] in ("fail", "error")]
-        if not failing_steps:
-            return [f'Stage {report["stage"]}: {report["status"].upper()}']
-        items = []
-        for s in failing_steps[:3]:
-            reason = s.get("reason", s["status"]).replace("-", " ")
-            items.append(f'Step {s["step"]}: {reason}')
-        if first is not None:
-            items[0] = f'{items[0]} (first failing step)'
-        return items
     if is_chaos(report):
         catalog = chaos_view.CATALOGS[report["scenario"]]
         return [f'{catalog[c["id"]]}: {c["status"].upper()}'
@@ -227,8 +206,6 @@ def attention_details(report):
 
 def next_steps(report):
     """Suggest bounded review actions, not diagnoses or automated fixes."""
-    if step_diagnostics_view.is_step_diagnostics(report):
-        return "Jump to the first failing step to inspect response validation, expectation mismatch, and state transition status without exposing raw payload secrets."
     if is_chaos(report):
         return "Inspect the non-passing loopback checks and the local test output. Reproduce with the same synthetic peer and pinned transport; do not infer a physical-device failure."
     if "consumer" in report:
@@ -255,11 +232,7 @@ def attention_panel(reports):
     for index, report in failing:
         details = "".join(f"<li>{html.escape(detail)}</li>"
                           for detail in attention_details(report))
-        jump = ""
-        if step_diagnostics_view.is_step_diagnostics(report) and type(report.get("first_failing_step")) is int:
-            step_num = report["first_failing_step"]
-            jump = f' · <a href="#run-{index}-step-{step_num}">Jump to Step {step_num}</a>'
-        items.append(f'<li><a href="#run-{index}">Run {index} · {report_title(report)}</a>{jump} '
+        items.append(f'<li><a href="#run-{index}">Run {index} · {report_title(report)}</a> '
                      f'<span class="state {report["status"]}">{report["status"].upper()}</span>'
                      f'<ul>{details}</ul><p><strong>Suggested next step:</strong> '
                      f'{html.escape(next_steps(report))}</p></li>')
@@ -287,14 +260,7 @@ def render_many(reports):
         title = report_title(reports[0])
         intro = "Report schema v1 · synthetic observations · no live devices" if "consumer" in reports[0] else "Report schema v1 · synthetic scenario · no live devices"
         navigation = attention_panel(reports)
-        single_heading = (
-            "Step diagnostics" if step_diagnostics_view.is_step_diagnostics(reports[0])
-            else "Fault checks" if is_chaos(reports[0])
-            else "Compatibility matrix" if "consumer" in reports[0]
-            else "Execution stages"
-        )
-        sections = sections.replace(f"Run 1 · {html.escape(title)}", single_heading, 1)
-        sections = sections.replace(f"Run 1 · {title}", single_heading, 1)
+        sections = sections.replace(f"Run 1 · {title}", "Fault checks" if is_chaos(reports[0]) else "Compatibility matrix" if "consumer" in reports[0] else "Execution stages", 1)
         # Single-report metrics appear only once.
         sections = sections.replace(f'<div class="metrics">{metrics}</div>', "", 1)
     else:
@@ -304,12 +270,7 @@ def render_many(reports):
         for index, report in enumerate(reports, 1):
             stats = report_counts(report)
             status = report["status"]
-            label = (
-                "Step diagnostics" if step_diagnostics_view.is_step_diagnostics(report)
-                else "Loopback pilot" if is_chaos(report)
-                else "Compatibility" if "consumer" in report
-                else "Virtual device lab"
-            )
+            label = "Loopback pilot" if is_chaos(report) else "Compatibility" if "consumer" in report else "Virtual device lab"
             cards.append(
                 f'<li class="run-card"><span class="run-meta">{label}</span>'
                 f'<a href="#run-{index}">Run {index} · {report_title(report)}</a>'
@@ -351,7 +312,7 @@ thead th{{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spac
 a{{color:var(--accent);text-underline-offset:3px}}a:focus-visible,.table-scroll:focus-visible,.lab-table:focus-visible,.report-section:focus-visible,main:focus-visible{{outline:2px solid var(--accent);outline-offset:3px}}
 .report-section{{margin-top:28px;padding:22px;border:1px solid var(--line);border-radius:12px;background:#151b22;scroll-margin-top:12px;min-width:0}}.report-section h2{{margin:0 0 8px;overflow-wrap:anywhere}}
 .expected{{display:block;font-size:12px;line-height:1.5;color:var(--muted);margin-top:5px;max-width:240px}}.lab-table{{overflow-x:auto;max-width:100%}}
-.report-section:target,tr:target{{outline:2px solid var(--accent);outline-offset:3px}}.jump-link{{margin:8px 0 12px}}.table-scroll{{overflow-x:auto;max-width:100%}}.table-scroll table{{min-width:570px}}
+.report-section:target{{outline:2px solid var(--accent);outline-offset:3px}}.table-scroll{{overflow-x:auto;max-width:100%}}.table-scroll table{{min-width:570px}}
 footer{{margin-top:28px;color:var(--muted);font-size:13px}}.back-top{{display:inline-block;margin-top:16px;min-height:24px;padding:4px 0}}.scroll-hint{{font-size:13px}}
 @media(max-width:600px){{main{{padding:22px 12px}}.metrics{{grid-template-columns:repeat(2,minmax(0,1fr))}}.run-grid{{grid-template-columns:1fr}}.report-section{{padding:12px}}th,td{{padding:8px}}}}
 @media(forced-colors:active){{a:focus-visible,.table-scroll:focus-visible,.lab-table:focus-visible,.report-section:focus-visible,main:focus-visible,.report-section:target{{outline-color:Highlight}}}}

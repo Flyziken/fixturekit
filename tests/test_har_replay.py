@@ -170,6 +170,10 @@ class HarReplayTests(unittest.TestCase):
                 {"name": "Authorization", "value": "<redacted>"},
                 {"name": "Accept", "value": "application/json"},
             ])
+            self.assertEqual(
+                hashlib.sha256((root / "leaky.har").read_bytes()).hexdigest(),
+                hashlib.sha256(json.dumps(har).encode("utf-8")).hexdigest(),
+            )
 
     def test_cli_exit_codes(self):
         with tempfile.TemporaryDirectory() as tmp:

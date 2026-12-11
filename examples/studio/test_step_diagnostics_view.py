@@ -1,9 +1,18 @@
 import json
 from pathlib import Path
+import sys
 import tempfile
 import unittest
 
-from examples.studio.render_report import render, render_many
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "src"))
+
+if __package__:
+    from .step_diagnostics_view import render, render_many
+else:
+    from step_diagnostics_view import render, render_many
+
 from iot_fixturekit.diagnostics import build_step_record, finalize_report
 from iot_fixturekit.har_replay import run_har_replay
 from iot_fixturekit.json_import import run_json_import
@@ -104,4 +113,14 @@ class StudioStepDiagnosticsTests(unittest.TestCase):
         )
         html_doc = render(report)
         self.assertIn("1000 ms", html_doc)
-        self.assertIn("Step diagnostics", html_doc)
+
+    def test_html_injection_escaped_in_scenario_name(self):
+        report = finalize_report(
+            scenario="<script>alert(1)</script>",
+            source_kind="json-directory",
+            stage="complete",
+            steps=[build_step_record(1, elapsed_ms=0, status="pass")],
+        )
+        html_doc = render(report)
+        self.assertNotIn("<script>alert(1)</script>", html_doc)
+        self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", html_doc)

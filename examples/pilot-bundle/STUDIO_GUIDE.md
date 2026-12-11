@@ -5,7 +5,7 @@ FixtureKit Studio renders self-contained, offline HTML reports (`default-src 'no
 ## Generating a Studio Report
 
 ```bash
-python -m examples.studio.render_report json-report.json har-report.json > studio-report.html
+python -m examples.studio.step_diagnostics_view json-report.json har-report.json > studio-report.html
 ```
 
 ## Reading Step-Level Diagnostics

@@ -183,6 +183,22 @@ class JsonImportTests(unittest.TestCase):
             self.assertEqual(report["status"], "error")
             self.assertEqual(report["steps"][0]["reason"], "integrity-mismatch")
 
+    def test_original_file_unchanged_on_fail_and_error(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            p_fail = root / "fail.json"
+            p_sec = root / "sec.json"
+            p_fail.write_text('{"v": 1}', encoding="utf-8")
+            p_sec.write_text('{"token": "abc-secret-123"}', encoding="utf-8")
+            h_fail, h_sec = _sha256(p_fail), _sha256(p_sec)
+
+            r1 = run_json_import({"schema_version": 1, "steps": [{"file": "fail.json", "expected": {"v": 999}}]}, fixture_dir=root)
+            r2 = run_json_import({"schema_version": 1, "steps": [{"file": "sec.json", "expected": {}}]}, fixture_dir=root)
+            self.assertEqual(r1["status"], "fail")
+            self.assertEqual(r2["status"], "error")
+            self.assertEqual(_sha256(p_fail), h_fail)
+            self.assertEqual(_sha256(p_sec), h_sec)
+
     def test_cli_exit_codes(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

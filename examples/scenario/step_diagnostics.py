@@ -61,6 +61,61 @@ def diagnose(document, reader=None):
     return result
 
 
+def diagnose_unified(document, reader=None, *, scenario="synthetic-scenario"):
+    """Return a unified Studio-compatible step-diagnostics report."""
+    from iot_fixturekit.diagnostics import build_step_record, finalize_report
+    legacy = diagnose(document, reader=reader)
+    steps = []
+    for item in legacy["steps"]:
+        st = item["status"]
+        if st == "not-run":
+            steps.append(build_step_record(
+                item["step"],
+                elapsed_ms=None,
+                status="not-run",
+                response_validation="not-run",
+                expectation_check="not-run",
+                state_transition="not-run",
+            ))
+        elif st == "pass":
+            steps.append(build_step_record(
+                item["step"],
+                elapsed_ms=item["elapsed_ms"],
+                status="pass",
+                response_validation="pass",
+                expectation_check="pass",
+                state_transition="not-applicable",
+            ))
+        elif st == "fail":
+            steps.append(build_step_record(
+                item["step"],
+                elapsed_ms=item["elapsed_ms"],
+                status="fail",
+                reason=item.get("reason", "expectation-mismatch"),
+                response_validation="pass",
+                expectation_check="fail",
+                state_transition="not-applicable",
+                differences=item.get("differences"),
+            ))
+        else:
+            steps.append(build_step_record(
+                item["step"],
+                elapsed_ms=item["elapsed_ms"],
+                status="error",
+                reason=item.get("reason", "reader-error"),
+                response_validation="error" if item.get("reason") != "comparison-error" else "pass",
+                expectation_check="error" if item.get("reason") == "comparison-error" else "not-run",
+                state_transition="not-run",
+            ))
+    return finalize_report(
+        scenario=scenario,
+        source_kind="synthetic-manifest",
+        stage=legacy["stage"],
+        steps=steps,
+        status=legacy["status"],
+    )
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", required=True, type=Path)

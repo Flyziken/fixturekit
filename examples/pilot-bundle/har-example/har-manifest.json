@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "source_kind": "har",
+  "scenario": "pilot-har-thermostat",
+  "har_file": "capture.har",
+  "selection": "sequential",
+  "use_har_timing": true,
+  "audit": true,
+  "steps": [
+    {
+      "request": {"method": "GET", "path": "/api/state"},
+      "expected": {"status": "online", "temperature": 20.5}
+    },
+    {
+      "request": {"method": "GET", "path": "/api/state"},
+      "expected": {"status": "online", "temperature": 21.5},
+      "expect_transition": "changed"
+    }
+  ]
+}

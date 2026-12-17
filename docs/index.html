@@ -28,10 +28,11 @@ ul,ol{padding:0;list-style:none}
 a{color:var(--accent);text-underline-offset:3px}
 a:focus-visible,pre:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .wrap{max-width:1168px;margin:0 auto;padding:0 24px}
-code,pre,.state{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+code,pre,.fit,.state{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 code{font-size:.9em;overflow-wrap:anywhere}
-pre{font-size:13px;line-height:1.6;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow:auto}
-pre.fit{white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible}
+pre,.fit{font-size:13px;line-height:1.6;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow:auto}
+.fit{white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible}
+.fit code{font-size:inherit}
 .state{display:inline-block;font-size:12px;font-weight:600;line-height:1.5;border:1px solid currentColor;border-radius:4px;padding:0 6px;white-space:nowrap}
 .state.fault{color:var(--fault)}
 .small{font-size:14px;color:var(--muted)}
@@ -62,12 +63,12 @@ h1{font-size:clamp(30px,4.1vw,46px);line-height:1.08;letter-spacing:-.02em;text-
 .job{padding:12px 16px 13px;border-top:1px solid var(--line);line-height:1.5}
 .job h3{display:inline;font-size:16px;margin-right:6px}
 .job h3+p{display:inline;font-size:14px;color:var(--muted)}
-.job pre{font-size:12.5px;line-height:1.55;background:var(--bg);border-radius:6px;padding:8px 10px}
+.job pre,.job .fit{font-size:12.5px;line-height:1.55;background:var(--bg);border-radius:6px;padding:8px 10px}
 .cap{display:block;font-size:12px;color:var(--muted);margin-bottom:3px}
 .pair{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:8px;margin-top:9px}
 .pair>div{min-width:0}
 .dropped{text-decoration:line-through;color:var(--muted)}
-.job>pre{margin-top:9px}
+.job>pre,.job>.fit{margin-top:9px}
 .res{font-size:13.5px;line-height:1.5;margin-top:7px}
 .replay-cap{margin:9px 0 0}
 .timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:4px}
@@ -158,17 +159,17 @@ footer p+p{margin-top:6px}
 <div class="job">
 <h3>Build</h3><p>An explicit policy keeps two fields and excludes the unknown one</p>
 <div class="pair">
-<div><span class="cap">Synthetic response</span><pre class="fit">{"on": true,
+<div><span class="cap">Synthetic response</span><div class="fit"><code>{"on": true,
  "power_w": 42.5,
- <span class="dropped">"note": "synthetic extra field"</span>}</pre></div>
-<div><span class="cap">Fixture data · <code>note</code> excluded</span><pre class="fit">{"on": true,
- "power_w": 42.5}</pre></div>
+ <span class="dropped">"note": "synthetic extra field"</span>}</code></div></div>
+<div><span class="cap">Fixture data · <code>note</code> excluded</span><div class="fit"><code>{"on": true,
+ "power_w": 42.5}</code></div></div>
 </div>
 </div>
 <div class="job">
 <h3>Audit</h3><p>Reports rule IDs, not paths or matched values</p>
-<pre class="fit">$ iot-fixture-audit fixturekit-demo.json
-{"file_index": 1, "findings": []}</pre>
+<div class="fit"><code>$ iot-fixture-audit fixturekit-demo.json
+{"file_index": 1, "findings": []}</code></div>
 <p class="res"><span class="state">exit 0</span> No findings for <code>{"temperature": 21}</code></p>
 <p class="res"><span class="state fault">exit 1</span> <code>sensitive-field</code> for <code>{"password": "SYNTHETIC_ONLY"}</code>; the value is not printed</p>
 </div>

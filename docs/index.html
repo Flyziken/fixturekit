@@ -115,6 +115,14 @@ a[href$=".sha256"]{white-space:nowrap}
 footer>div{border-top:1px solid var(--line);padding:22px 0 36px;font-size:14px;color:var(--muted)}
 footer p+p{margin-top:6px}
 
+/* Revision of 2026-12-17. Each block is one change; delete a block to get the earlier look back. */
+/* 1 (a try): the status text leaves the product name and sits at the far end of the bar. Source order is unchanged. */
+.top nav{order:1}
+.status{order:2;margin-left:12px}
+@media(max-width:900px){.status{margin-left:auto}}
+/* 2: the warning carries its weight in the type, not in a coloured line down its edge. */
+.note{border-left:0;padding-left:0;font-weight:600}
+
 @media(max-width:900px){
 .hero{grid-template-columns:minmax(0,1fr);gap:28px;padding:24px 0 32px}
 .band{grid-template-columns:minmax(0,1fr)}

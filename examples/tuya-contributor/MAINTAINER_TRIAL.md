@@ -33,7 +33,7 @@ and whether the extra checks justify the dependency. A negative answer
 is useful. No new PR, installation in a production environment or real
 fixture upload is requested.
 
-Use [FixtureKit pilot issue #1](https://github.com/FlyzDev/fixturekit/issues/1)
+Use [FixtureKit pilot issue #1](https://github.com/Flyziken/fixturekit/issues/1)
 for non-sensitive feedback. Please omit real identifiers, diagnostic files,
 private paths and raw logs. For suspected vulnerabilities use
 [private reporting](https://github.com/FlyzDev/fixturekit/security/advisories/new).

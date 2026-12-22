@@ -156,8 +156,8 @@ consumer would reduce manual fixture maintenance.
 
 ## Report useful evidence
 
-For ordinary workflow feedback, use [pilot issue #1](https://github.com/FlyzDev/fixturekit/issues/1).
-For non-sensitive technical findings use [review issue #2](https://github.com/FlyzDev/fixturekit/issues/2).
+For ordinary workflow feedback, use [pilot issue #1](https://github.com/Flyziken/fixturekit/issues/1).
+For non-sensitive technical findings use [review issue #2](https://github.com/Flyziken/fixturekit/issues/2).
 For suspected vulnerabilities, follow [SECURITY.md](SECURITY.md) and use
 private reporting instead. Never post actual credentials, personal
 identifiers, device diagnostics or private file paths.

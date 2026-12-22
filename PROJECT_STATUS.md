@@ -93,8 +93,8 @@ is kept locally, not in the public repository. Clone counts may include
 our own automation and CI.
 
 Use the existing [pilot](PILOT.md), [Tuya maintainer trial](examples/tuya-contributor/MAINTAINER_TRIAL.md),
-[workflow feedback issue](https://github.com/FlyzDev/fixturekit/issues/1)
-and [technical review issue](https://github.com/FlyzDev/fixturekit/issues/2).
+[workflow feedback issue](https://github.com/Flyziken/fixturekit/issues/1)
+and [technical review issue](https://github.com/Flyziken/fixturekit/issues/2).
 No unsolicited upstream PR, issue or comment. No engagement inflation.
 If independent feedback does not arrive, do not turn that into a new
 feature backlog. Preserve the accepted artifacts and work only on

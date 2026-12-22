@@ -39,22 +39,22 @@ footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);font-si
 <li><a class="report-link" href="dashboard.html#run-5">Synthetic HTTP loopback faults</a> (<a class="raw-link" href="network-chaos.json" aria-label="Synthetic HTTP loopback faults raw JSON">JSON</a>) (3 checks)</li>
 <li><a class="report-link" href="dashboard.html#run-6">Kasa TCP transport and retry recovery</a> (<a class="raw-link" href="kasa-network.json" aria-label="Kasa TCP transport and retry recovery raw JSON">JSON</a>) (5 checks)</li>
 <li><a class="report-link" href="dashboard.html#run-7">Home Assistant coordinator and entity recovery</a> (<a class="raw-link" href="ha-network.json" aria-label="Home Assistant coordinator and entity recovery raw JSON">JSON</a>) (3 checks)</li></ul>
-<p>Expected rejections may count as passed. The network tests use synthetic loopback peers, not physical devices. The Home Assistant pilot uses a synthetic update adapter, not the bundled TP-Link integration.</p></section>
+<p>Expected rejections may count as passed. The network tests use synthetic loopback peers. The Home Assistant pilot uses a synthetic update adapter.</p></section>
 <section><h2>Recorded evidence</h2>
 <p>Source revision <code>0887074</code> · <a href="https://github.com/FlyzDev/fixturekit/actions/runs/46889147216">GitHub Actions run 46889147216</a> · Linux extended scope with explicit hash-checked HA candidate mode. <a href="manifest.json">Collection manifest and SHA-256 checksums</a>.</p>
-<p>All eight report/dashboard files and the canonical manifest were verified before copying. Earlier Alpha 7 snapshots remain in repository history. This historical snapshot is not a live result, independent review or device compatibility guarantee. The dashboard contains no JavaScript or remote assets. Checksums verify file integrity, not execution provenance.</p></section>
+<p>All eight report/dashboard files and the canonical manifest were verified before copying. Earlier Alpha 7 snapshots remain in repository history. The dashboard contains no JavaScript or remote assets.</p></section>
 <section><h2>Re-create the dashboard offline</h2>
 <p>From a trusted source checkout, Python 3.9+ is sufficient to validate and re-render the recorded data:</p>
 <pre tabindex="0" role="region" aria-label="Commands to re-create the extended report">git clone https://github.com/FlyzDev/fixturekit.git
 cd fixturekit
 python -m examples.studio.collect_reports --scope extended --output-dir extended-local docs/studio-extended-demo/climate-recovery.json docs/studio-extended-demo/climate-frozen.json docs/studio-extended-demo/cosa.json docs/studio-extended-demo/kasa-energy.json docs/studio-extended-demo/network-chaos.json docs/studio-extended-demo/kasa-network.json docs/studio-extended-demo/ha-network.json</pre>
-<p>Open <code>extended-local/dashboard.html</code>. This does not execute tests.</p></section>
+<p>Open <code>extended-local/dashboard.html</code>.</p></section>
 <section><h2>Run the extended catalog yourself</h2>
 <p>On Linux/macOS, install Git, uv and a native compiler, and build the trusted pinned Toxiproxy executable as described in the <a href="https://github.com/FlyzDev/fixturekit/blob/main/examples/network-chaos/README.md">network pilot instructions</a>. Then:</p>
 <pre tabindex="0" role="region" aria-label="Commands to execute the extended catalog">export FIXTUREKIT_TOXIPROXY="/absolute/path/to/toxiproxy-server"
 python3 -m examples.studio.run_all --scope extended --check
 python3 -m examples.studio.run_all --scope extended --output-dir studio-extended</pre>
-<p>Open <code>studio-extended/collection/dashboard.html</code>. Setup needs public dependency downloads. Use only trusted code and synthetic data. <a href="https://github.com/FlyzDev/fixturekit/blob/main/examples/studio/README.md">Studio instructions and limitations</a>.</p>
-<p><a href="https://github.com/FlyzDev/fixturekit/issues/1">Share synthetic workflow feedback</a> · <a href="https://github.com/FlyzDev/fixturekit/blob/main/BETA_READINESS.md">Beta readiness</a></p></section>
-<footer>FixtureKit experimental alpha. No real device control or independent endorsement.</footer>
+<p>Open <code>studio-extended/collection/dashboard.html</code>. Setup needs public dependency downloads. Use only trusted code and synthetic data. <a href="https://github.com/FlyzDev/fixturekit/blob/main/examples/studio/README.md">Studio instructions</a>.</p>
+<p><a href="https://github.com/Flyziken/fixturekit/issues/1">Share synthetic workflow feedback</a></p></section>
+<footer>FixtureKit · Apache-2.0 · Flyz</footer>
 </main></body></html>

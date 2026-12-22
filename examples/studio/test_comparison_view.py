@@ -31,11 +31,11 @@ class ComparisonViewTests(unittest.TestCase):
         root = DOCS / "studio-attention-demo"
         self.assertEqual(output.encode("utf-8"), (root / "comparison.html").read_bytes())
         self.assertIn('href="comparison.html"', (root / "index.html").read_text())
-        self.assertIn("Authored demonstration, not execution evidence.", output)
+        self.assertIn("Authored example.", output)
         self.assertIn("New execution error", output)
         self.assertIn("Not comparable", output)
         self.assertIn("Regression", output)
-        self.assertIn("A 0/0 result is not a pass", output)
+        self.assertIn("0/0 means that no check ran.", output)
         self.assertNotIn(str(DOCS), output)
 
     def test_links_and_offline_markup(self):
@@ -48,7 +48,7 @@ class ComparisonViewTests(unittest.TestCase):
         self.assertFalse(markup.assets)
         self.assertIn('role="region" aria-label="Report comparison"', output)
         self.assertIn("Content-Security-Policy", output)
-        self.assertNotIn("Authored demonstration", output)
+        self.assertNotIn("Authored example", output)
 
     def test_cli_and_identical(self):
         with tempfile.TemporaryDirectory() as tmp:

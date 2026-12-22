@@ -14,15 +14,15 @@
 <a href="../">FixtureKit home</a>
 <p class="label">Studio / authored demonstration</p>
 <h1>See what happens when a test fails.</h1>
-<p>Compare a recorded passing dashboard with an intentionally modified synthetic collection. The failure and error below are authored examples, not newly executed tests, device incidents or evidence of a regression.</p>
+<p>Compare a recorded passing dashboard with an intentionally modified synthetic collection. The failure and error below are authored examples.</p>
 <div class="grid">
-<section class="panel"><h2>Recorded passing run</h2><p>36 of 36 checks passed in the historical first-party Linux run.</p><a class="primary" href="../studio-demo/">Open recorded passing demo</a></section>
+<section class="panel"><h2>Recorded passing run</h2><p>36 of 36 checks passed in the recorded first-party Linux run.</p><a class="primary" href="../studio-demo/">Open recorded passing demo</a></section>
 <section class="panel"><h2>Authored error and mismatch</h2><p>30 recorded checks: 29 passed, 1 failed. A separate setup error prevents six climate checks from running.</p><a class="primary" href="dashboard.html">Open authored failure dashboard</a></section>
 </div>
-<section><h2>What changed?</h2><p><a href="comparison.html">Open the visual comparison</a> to inspect transitions and unexecuted stages side by side. This separate comparison uses the historical baseline and intentionally modified input, not a new test run.</p></section>
+<section><h2>What changed?</h2><p><a href="comparison.html">Open the visual comparison</a> to inspect transitions and unexecuted stages side by side. The baseline is the recorded passing run.</p></section>
 <section><h2>What to look for</h2>
 <ul><li><a href="dashboard.html#run-1">Climate recovery</a>: setup error before test execution.</li><li><a href="dashboard.html#run-3">Cosa compatibility</a>: one expectation mismatch; expected rejections still match.</li><li><a href="dashboard.html#run-2">Frozen sensor recovery</a> and <a href="dashboard.html#run-4">Kasa energy compatibility</a>: unchanged passing observations.</li></ul>
 <p>The attention panel prioritizes the execution error, then the mismatch. It does not treat unexecuted checks as passed.</p>
 <p>Inspect the authored input: <a href="climate-recovery.json">climate recovery JSON</a> · <a href="climate-frozen.json">frozen sensor JSON</a> · <a href="cosa.json">Cosa JSON</a> · <a href="kasa-energy.json">Kasa JSON</a> · <a href="manifest.json">collection manifest</a>.</p></section>
-<footer>Demonstration only. Collection integrity is not execution provenance or independent acceptance. No JavaScript, live devices or remote assets.</footer>
+<footer>FixtureKit · Apache-2.0 · Flyz</footer>
 </main></body></html>

@@ -12,6 +12,16 @@ ZIP = ROOT / "docs/downloads/fixturekit-studio-offline-p1.zip"
 
 
 class PortableStudioTests(unittest.TestCase):
+    def test_current_source_export_is_deterministic(self):
+        code = ("import sys;sys.path.insert(0,sys.argv[1]);"
+                "from export_studio_portable import export;"
+                "[export(p) for p in sys.argv[2:]]")
+        with tempfile.TemporaryDirectory() as tmp:
+            first, second = Path(tmp) / "a.zip", Path(tmp) / "b.zip"
+            subprocess.run([sys.executable, "-c", code, str(ROOT / "scripts"), str(first), str(second)],
+                           check=True, capture_output=True)
+            self.assertEqual(first.read_bytes(), second.read_bytes())
+
     def test_exact_export_and_isolated_workflow(self):
         subprocess.run([sys.executable, str(ROOT / "scripts/export_studio_portable.py")],
                        check=True, capture_output=True)

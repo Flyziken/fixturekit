@@ -140,8 +140,8 @@ footer p+p{margin-top:6px}
 <body>
 <header class="wrap"><div class="top">
 <span class="brand">FixtureKit</span>
-<span class="status">Apache 2.0 · Experimental alpha</span>
-<nav aria-label="On this page"><a href="#workflows">Workflows</a><a href="#scenario-preview">Scenarios</a><a href="#studio">Studio</a><a href="#limits">Limits</a><a href="https://github.com/FlyzDev/fixturekit">View source</a></nav>
+<span class="status">Apache 2.0 · 0.1.0a10</span>
+<nav aria-label="On this page"><a href="#workflows">Workflows</a><a href="#scenario-preview">Scenarios</a><a href="#studio">Studio</a><a href="#limits">Security</a><a href="https://github.com/FlyzDev/fixturekit">View source</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -154,7 +154,6 @@ footer p+p{margin-top:6px}
 <li><a href="studio-demo/"><span><strong>Open a recorded Studio report</strong><span class="needs">Nothing to install · synthetic, first-party</span></span><span class="go" aria-hidden="true">→</span></a></li>
 <li><a href="#workflows"><span><strong>Choose a workflow</strong><span class="needs">Grouped by what each one needs</span></span><span class="go" aria-hidden="true">↓</span></a></li>
 </ul>
-<p class="small hero-note">Core 0.1.0a10 is an experimental alpha. A clean audit is not a privacy guarantee; keep existing redactors and manual review.</p>
 </div>
 
 <section class="proof" aria-labelledby="proof-title">
@@ -187,7 +186,7 @@ footer p+p{margin-top:6px}
 </ol>
 <p class="res"><span class="state">exit 0</span> <code>status: pass</code> · <code>observations: 4</code> · <code>virtual_elapsed_ms: 31000</code></p>
 </div>
-<p class="small">Build and Audit values come from the quickstart. Nothing here is a live device.</p>
+<p class="small">Build and Audit values come from the quickstart.</p>
 </section>
 </div>
 
@@ -200,7 +199,7 @@ footer p+p{margin-top:6px}
 <div class="band">
 <div class="rail"><h3>Nothing to install</h3><p>Read recorded results in the browser</p></div>
 <div class="body"><ul class="rows">
-<li><div class="what"><strong>Explore Studio reports</strong><p>Inspect a recorded dashboard: four recorded synthetic reports from a completed first-party GitHub Actions run, not live results.</p></div>
+<li><div class="what"><strong>Explore Studio reports</strong><p>Inspect a recorded dashboard: four recorded synthetic reports from a completed first-party GitHub Actions run.</p></div>
 <div class="links"><p><a class="first" href="studio-demo/">Open the recorded Studio demo</a></p><p><a href="studio-extended-demo/">Extended 47-check demo</a> · <a href="studio-attention-demo/">Compare passing and authored failure demos</a></p></div></li>
 </ul></div>
 </div>
@@ -217,7 +216,7 @@ footer p+p{margin-top:6px}
 <div class="links"><p><a class="first" href="https://github.com/FlyzDev/fixturekit/blob/main/QUICKSTART.md">Five-minute quickstart and synthetic examples</a></p></div></li>
 <li><div class="what"><strong>Build a fixture</strong><p>Project a synthetic response into a small regression fixture.</p></div>
 <div class="links"><p><a class="first" href="https://github.com/FlyzDev/fixturekit/blob/main/QUICKSTART.md#project-a-synthetic-response-without-cloning">First projection</a></p></div></li>
-<li><div class="what"><strong>Check HTTP archives</strong><p>Alpha 10 checks selected credential headers and cookie values, not all possible secrets. Keep existing redaction and manual review.</p></div>
+<li><div class="what"><strong>Check HTTP archives</strong><p>Alpha 10 checks selected credential headers and cookie values.</p></div>
 <div class="links"><p><a class="first" href="https://github.com/FlyzDev/fixturekit/blob/main/QUICKSTART.md#check-an-http-archive-without-a-live-device">Synthetic HAR trial</a></p></div></li>
 <li><div class="what"><strong>Use it in a test workflow</strong><p>Use generic checks, a Tuya profile, or opt-in Overkiz, Kasa/Tapo, PyISYox and Plugwise profiles. Add pytest or pre-commit to check reviewed local files.</p>
 <pre tabindex="0" role="region" aria-label="Fixture audit command">iot-fixture-audit --profile tuya tests/fixtures/device.json</pre></div>
@@ -227,11 +226,11 @@ footer p+p{margin-top:6px}
 </div>
 
 <div class="band">
-<div class="rail"><h3>In your CI</h3><p>GitHub Actions · workflow files you copy from the source repository, not installed Core commands</p></div>
+<div class="rail"><h3>In your CI</h3><p>GitHub Actions · workflow files you copy from the source repository</p></div>
 <div class="body"><ul class="rows">
 <li><div class="what"><strong>Audit HAR files in CI</strong><p>One YAML file, pinned Alpha 10, reviewed HTTP archive fixtures. GitHub and PyPI access required.</p></div>
 <div class="links"><p><a class="first" href="https://github.com/FlyzDev/fixturekit/blob/main/examples/ci/README.md#one-file-har-ci-setup-networked-runner">One-file HAR CI setup</a></p></div></li>
-<li><div class="what"><strong>Add a fixture audit to CI</strong><p>Copy the hash-pinned GitHub Actions template to your repository. Audit locally before committing; CI cannot undo a disclosure.</p></div>
+<li><div class="what"><strong>Add a fixture audit to CI</strong><p>Copy the hash-pinned GitHub Actions template to your repository. Audit locally before committing.</p></div>
 <div class="links"><p><a class="first" href="https://github.com/FlyzDev/fixturekit/tree/main/examples/ci">CI template</a></p></div></li>
 </ul></div>
 </div>
@@ -239,25 +238,25 @@ footer p+p{margin-top:6px}
 <div class="band">
 <div class="rail"><h3>Starter downloads</h3><p>Python 3.12 · synthetic examples · every archive has a SHA-256 checksum</p></div>
 <div class="body"><ul class="rows">
-<li><div class="what"><strong>Audit mixed fixtures in CI</strong><p>Four synthetic fixture groups (generic, Tuya, Plugwise and Shelly with a reviewed placeholder policy) with one configuration and a ready-to-adapt GitHub Actions workflow. Network access for installing the hash-pinned Alpha 9 wheel is required. No device or source checkout is needed. First-party synthetic example, not independent adoption.</p></div>
-<div class="links"><p><a class="first" href="downloads/fixturekit-mixed-starter-a9.zip">Download the mixed-profile starter (ZIP)</a></p><p><a href="downloads/fixturekit-mixed-starter-a9.zip.sha256" aria-label="SHA-256 checksum for the mixed-profile starter">SHA-256 checksum</a> · <a href="https://github.com/FlyzDev/fixturekit/tree/main/examples/ci">Source and limitations</a></p><p><a href="downloads/fixturekit-mixed-starter-a8.zip">Historical Alpha 8 starter</a> · <a href="downloads/fixturekit-mixed-starter-a8.zip.sha256" aria-label="SHA-256 checksum for the historical Alpha 8 starter">SHA-256 checksum</a></p></div></li>
-<li><div class="what"><strong>Replay failures offline</strong><p>The shared response helper used in first-party Cosa and Tapo tests, with four local checks for failure recovery, strict request matching, projection and exact helper integrity. The hash-pinned Alpha 9 wheel is sufficient; no Home Assistant or real HTTP transport. Experimental test example, not a public Core API or independent adoption.</p></div>
+<li><div class="what"><strong>Audit mixed fixtures in CI</strong><p>Four synthetic fixture groups (generic, Tuya, Plugwise and Shelly with a reviewed placeholder policy) with one configuration and a ready-to-adapt GitHub Actions workflow. Network access for installing the hash-pinned Alpha 9 wheel is required. No device or source checkout is needed.</p></div>
+<div class="links"><p><a class="first" href="downloads/fixturekit-mixed-starter-a9.zip">Download the mixed-profile starter (ZIP)</a></p><p><a href="downloads/fixturekit-mixed-starter-a9.zip.sha256" aria-label="SHA-256 checksum for the mixed-profile starter">SHA-256 checksum</a> · <a href="https://github.com/FlyzDev/fixturekit/tree/main/examples/ci">Source</a></p><p><a href="downloads/fixturekit-mixed-starter-a8.zip">Historical Alpha 8 starter</a> · <a href="downloads/fixturekit-mixed-starter-a8.zip.sha256" aria-label="SHA-256 checksum for the historical Alpha 8 starter">SHA-256 checksum</a></p></div></li>
+<li><div class="what"><strong>Replay failures offline</strong><p>The shared response helper used in first-party Cosa and Tapo tests, with four local checks for failure recovery, strict request matching, projection and exact helper integrity. The hash-pinned Alpha 9 wheel is sufficient; no Home Assistant or real HTTP transport.</p></div>
 <div class="links"><p><a class="first" href="downloads/fixturekit-response-replay-a9.zip">Download the response replay starter (ZIP)</a></p><p><a href="downloads/fixturekit-response-replay-a9.zip.sha256" aria-label="SHA-256 checksum for the response replay starter">SHA-256 checksum</a></p></div></li>
-<li><div class="what"><strong>Try a recorded switch fixture offline</strong><p>A small synthetic replay example with pinned dependencies and nine pytest checks. Network access for installation is required; the tests do not need Home Assistant or a device. Recorded first-party observations, not independent acceptance or a device emulator.</p></div>
-<div class="links"><p><a class="first" href="downloads/fixturekit-switch-replay-a8.zip">Download the portable replay example (ZIP)</a></p><p><a href="downloads/fixturekit-switch-replay-a8.zip.sha256" aria-label="SHA-256 checksum for the portable replay example">SHA-256 checksum</a> · <a href="https://github.com/FlyzDev/fixturekit/tree/main/examples/tplink-replay">Source and scope</a></p></div></li>
+<li><div class="what"><strong>Try a recorded switch fixture offline</strong><p>A small synthetic replay example with pinned dependencies and nine pytest checks. Network access for installation is required; the tests do not need Home Assistant or a device.</p></div>
+<div class="links"><p><a class="first" href="downloads/fixturekit-switch-replay-a8.zip">Download the portable replay example (ZIP)</a></p><p><a href="downloads/fixturekit-switch-replay-a8.zip.sha256" aria-label="SHA-256 checksum for the portable replay example">SHA-256 checksum</a> · <a href="https://github.com/FlyzDev/fixturekit/tree/main/examples/tplink-replay">Source</a></p></div></li>
 <li><div class="what"><strong>Author device regression scenarios</strong><p>Climate and switch editor, virtual time and synthetic replay, as a Python 3.12 source ZIP. Package access for hash-pinned Alpha 10 dependencies is required.</p></div>
 <div class="links"><p><a class="first" href="downloads/fixturekit-scenario-preview-p2.zip">Download Scenario Preview P2 (ZIP)</a></p><p><a href="downloads/fixturekit-scenario-preview-p2.zip.sha256" aria-label="SHA-256 checksum for Scenario Preview P2">SHA-256 checksum</a> · <a href="#scenario-preview">What the bundled scenario does</a></p></div></li>
-<li><div class="what"><strong>Prepare a Tuya fixture</strong><p>Local review candidate with upstream mask checks and a starter ZIP. Synthetic only; keep existing upstream checks and manual review.</p></div>
+<li><div class="what"><strong>Prepare a Tuya fixture</strong><p>Local review candidate with upstream mask checks and a starter ZIP. It runs next to your upstream checks.</p></div>
 <div class="links"><p><a class="first" href="tuya-contributor/">Tuya contributor guide</a></p><p><a href="downloads/fixturekit-tuya-contributor-a9.zip">Tuya contributor starter</a> · <a href="downloads/fixturekit-tuya-contributor-a9.zip.sha256" aria-label="SHA-256 checksum for the Tuya contributor starter">SHA-256 checksum</a></p></div></li>
 </ul></div>
 </div>
 </section>
 
 <section class="band" id="scenario-preview" aria-labelledby="scenario-title">
-<div class="rail"><h2 id="scenario-title">Build synthetic device regression scenarios</h2><p>Scenario Preview P2 · Python 3.12 · experimental source bundle, not an installer or a new PyPI release</p></div>
+<div class="rail"><h2 id="scenario-title">Build synthetic device regression scenarios</h2><p>Scenario Preview P2 · Python 3.12 · source bundle</p></div>
 <div class="body">
 <p>Scenario Preview P2 combines a structured Tk editor, deterministic virtual time, offline replay and counts-only regression results. Choose climate or switch, define independent responses and expectations, and test without Home Assistant or physical devices.</p>
-<p>The P2 climate example runs a 31-second virtual timeline with a 30-second outage and recovery without sleeping. It is the actual bundled manifest, not a live device. Run it as shipped, then change one expectation to see it fail.</p>
+<p>The P2 climate example runs a 31-second virtual timeline with a 30-second outage and recovery without sleeping. It is the bundled manifest. Run it as shipped, then change one expectation to see it fail.</p>
 <div class="sample-output">
 <div><span class="cap">Original expectation: 23°C <span class="state">exit 0</span></span><pre tabindex="0" role="region" aria-label="Passing example output">status: pass
 observations: 4
@@ -267,14 +266,14 @@ stage: comparison
 values_changed: 1</pre></div>
 </div>
 <p class="small">Condensed output from the P2 onboarding checks. <a href="https://github.com/FlyzDev/fixturekit/blob/main/QUICKSTART.md#try-a-virtual-time-scenario-without-cloning">Try the pass and deliberate failure</a>.</p>
-<p><a href="downloads/fixturekit-scenario-preview-p2.zip"><strong>Download Scenario Preview P2 (ZIP)</strong></a> · <a href="downloads/fixturekit-scenario-preview-p2.zip.sha256">SHA-256 checksum</a> · <a href="https://github.com/FlyzDev/fixturekit/blob/main/examples/scenario/PORTABLE.md">Setup and limitations</a></p>
-<p>Python 3.12 and package access for hash-pinned Alpha 10 dependencies are required. Tk is optional. This is an experimental source bundle, not an installer or a new PyPI release. Independent review remains open.</p>
-<p>P2 fixes loss of applied unsaved steps on close. <a href="downloads/fixturekit-scenario-preview-p1.zip">Historical P1</a> (<a href="downloads/fixturekit-scenario-preview-p1.zip.sha256" aria-label="SHA-256 checksum for historical P1">SHA-256</a>) remains available for pinned consumers; save before closing P1.</p>
+<p><a href="downloads/fixturekit-scenario-preview-p2.zip"><strong>Download Scenario Preview P2 (ZIP)</strong></a> · <a href="downloads/fixturekit-scenario-preview-p2.zip.sha256">SHA-256 checksum</a> · <a href="https://github.com/FlyzDev/fixturekit/blob/main/examples/scenario/PORTABLE.md">Setup</a></p>
+<p>Python 3.12 and package access for hash-pinned Alpha 10 dependencies are required. Tk is optional.</p>
+<p><a href="downloads/fixturekit-scenario-preview-p1.zip">Earlier P1</a> (<a href="downloads/fixturekit-scenario-preview-p1.zip.sha256" aria-label="SHA-256 checksum for earlier P1">SHA-256</a>) remains available for pinned consumers.</p>
 </div>
 </section>
 
 <section class="band" id="studio" aria-labelledby="studio-title">
-<div class="rail"><h2 id="studio-title">Inspect Studio without installing anything</h2><p>Experimental and separate from the published alpha wheel</p></div>
+<div class="rail"><h2 id="studio-title">Inspect Studio without installing anything</h2><p>Runs from a source checkout</p></div>
 <div class="body">
 <p>Explore four recorded synthetic reports from a completed first-party GitHub Actions run. The static dashboard shows 36 expected checks, with detailed climate recovery and consumer compatibility observations.</p>
 <p><a href="studio-demo/"><strong>Open the recorded Studio demo</strong></a> · <a href="studio-extended-demo/">Extended 47-check demo</a> · <a href="studio-attention-demo/">Compare passing and authored failure demos</a></p>
@@ -282,7 +281,6 @@ values_changed: 1</pre></div>
 <figure class="visual"><a href="studio-demo/"><img loading="lazy" decoding="async" src="assets/studio-dashboard.png" width="1280" height="1000" alt="Actual FixtureKit Studio dashboard displaying four recorded synthetic test runs and their summary metrics."></a><figcaption>Actual recorded Studio dashboard. Recorded results from first-party CI, synthetic.</figcaption></figure>
 <figure class="visual"><a href="studio-attention-demo/comparison.html"><img loading="lazy" decoding="async" src="assets/studio-comparison.png" width="1280" height="1000" alt="Studio comparison report showing passing and authored failure examples side by side."></a><figcaption>Actual comparison viewer, with an intentionally authored failure demonstration.</figcaption></figure>
 </div>
-<p>Studio remains experimental and separate from the published alpha wheel. Recorded and authored demonstrations are not independent endorsement.</p>
 <h3>Run Studio offline</h3>
 <ul class="rows">
 <li><div class="what"><strong>Studio Offline P1</strong><p>Python 3.9+, no repository checkout or optional dependencies. Live execution still requires the trusted source checkout.</p></div>
@@ -296,18 +294,17 @@ values_changed: 1</pre></div>
 </section>
 
 <section class="band" aria-labelledby="examples-title">
-<div class="rail"><h2 id="examples-title">Real integration examples</h2><p>First-party projects and synthetic pilots, not independent endorsements</p></div>
+<div class="rail"><h2 id="examples-title">Real integration examples</h2><p>First-party projects and synthetic pilots</p></div>
 <div class="body">
-<p><a href="https://github.com/FlyzDev/cosa-ha#fixturekit-powered-regression-tests">Cosa V2</a> uses FixtureKit to project synthetic thermostat API responses into regression fixtures. <a href="https://github.com/FlyzDev/tapo-s200b-h200-homeassistant#fixturekit-powered-event-regression-tests">Tapo S200B/S200D</a> uses a single explicit policy for click and rotation event fixtures. Both are first-party projects with a development-only dependency, not independent endorsements.</p>
-<p>See the <a href="https://github.com/FlyzDev/fixturekit/blob/v0.1.0a9/examples/pilot/TUYA.md">Tuya loader pilot</a> and <a href="https://github.com/FlyzDev/fixturekit/blob/v0.1.0a9/examples/pilot/OVERKIZ.md">Overkiz masking pilot</a>. These are first-party compatibility tests using synthetic input, not upstream adoption.</p>
+<p><a href="https://github.com/FlyzDev/cosa-ha#fixturekit-powered-regression-tests">Cosa V2</a> uses FixtureKit to project synthetic thermostat API responses into regression fixtures. <a href="https://github.com/FlyzDev/tapo-s200b-h200-homeassistant#fixturekit-powered-event-regression-tests">Tapo S200B/S200D</a> uses a single explicit policy for click and rotation event fixtures. Both are first-party projects with a development-only dependency.</p>
+<p>See the <a href="https://github.com/FlyzDev/fixturekit/blob/v0.1.0a9/examples/pilot/TUYA.md">Tuya loader pilot</a> and <a href="https://github.com/FlyzDev/fixturekit/blob/v0.1.0a9/examples/pilot/OVERKIZ.md">Overkiz masking pilot</a>. These are first-party compatibility tests using synthetic input.</p>
 </div>
 </section>
 
 <section class="band" id="limits" aria-labelledby="limits-title">
-<div class="rail"><h2 id="limits-title">Security boundaries</h2><p>Read before you use it on your own fixtures</p></div>
+<div class="rail"><h2 id="limits-title">Security</h2></div>
 <div class="body">
-<p class="note">A clean audit is not a privacy guarantee. Keep existing redactors and manual review. Do not upload real diagnostics or identifiers. Independent security review is pending.</p>
-<p>FixtureKit is not a complete anonymizer, secret scanner or privacy guarantee. No live device adapters are implemented yet. All examples are synthetic.</p>
+<p class="note">A clean result does not mean that all personal data is gone.</p>
 <p><a href="https://github.com/FlyzDev/fixturekit/security/advisories/new">Report a vulnerability privately</a></p>
 </div>
 </section>
@@ -316,13 +313,13 @@ values_changed: 1</pre></div>
 <div class="rail"><h2 id="feedback-title">Help shape a useful tool</h2><p>Negative or partial feedback is welcome</p></div>
 <div class="body">
 <p>If you already maintain IoT test fixtures, try a synthetic example and share what worked or failed: setup time, steps saved, false positives, or missing checks.</p>
-<p><a href="https://github.com/FlyzDev/fixturekit/issues/1"><strong>Share pilot feedback</strong></a> · <a href="https://github.com/FlyzDev/fixturekit/blob/main/PILOT.md">Try one existing integration test</a> · <a href="https://github.com/FlyzDev/fixturekit/blob/main/CONTRIBUTING.md">Contributing</a></p>
+<p><a href="https://github.com/Flyziken/fixturekit/issues/1"><strong>Share pilot feedback</strong></a> · <a href="https://github.com/FlyzDev/fixturekit/blob/main/PILOT.md">Try one existing integration test</a> · <a href="https://github.com/FlyzDev/fixturekit/blob/main/CONTRIBUTING.md">Contributing</a></p>
 </div>
 </section>
 </main>
 
 <footer class="wrap"><div>
-<p>IoT FixtureKit · Independent experimental project; no affiliation with or endorsement by Home Assistant or upstream device libraries.</p>
+<p>IoT FixtureKit · Independent project; no affiliation with or endorsement by Home Assistant or upstream device libraries.</p>
 <p>Open source · Apache 2.0 · <a href="https://github.com/FlyzDev/fixturekit">View source</a> · <a href="llms.txt">Plain-text documentation index</a></p>
 </div></footer>
 </body></html>

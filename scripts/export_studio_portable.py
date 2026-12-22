@@ -18,6 +18,8 @@ DEMOS = {
     "studio-demo": ("climate-recovery", "climate-frozen", "cosa", "kasa-energy"),
     "studio-attention-demo": ("climate-recovery", "climate-frozen", "cosa", "kasa-energy"),
 }
+# Digest of the published P1 archive. Its bytes stay fixed while the source moves on.
+P1_SHA256 = "3f960079cfbdacbb69163e9cf46b418b09376dce6df5b7f8c0309e742deac966"
 LIMIT = 256 * 1024
 
 
@@ -93,18 +95,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
-    with tempfile.TemporaryDirectory() as tmp:
-        path = Path(tmp) / "studio.zip"
-        export(path)
-        data = path.read_bytes()
+    if args.write:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "studio.zip"
+            export(path)
+            data = path.read_bytes()
+    else:
+        data = DOWNLOAD.read_bytes()
     digest = hashlib.sha256(data).hexdigest()
     checksum = (digest + "  " + DOWNLOAD.name + "\n").encode("ascii")
     sidecar = DOWNLOAD.with_suffix(".zip.sha256")
     if args.write:
         DOWNLOAD.write_bytes(data)
         sidecar.write_bytes(checksum)
-    elif DOWNLOAD.read_bytes() != data or sidecar.read_bytes() != checksum:
-        parser.exit(2, "Portable Studio archive differs from exporter.\n")
+    elif digest != P1_SHA256 or sidecar.read_bytes() != checksum:
+        parser.exit(2, "Portable Studio archive differs from the published P1.\n")
     print(checksum.decode("ascii").strip())
 
 

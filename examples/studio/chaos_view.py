@@ -63,11 +63,11 @@ def section(report, index, metric_cards):
         for case in report["cases"])
     status = report["status"]
     label = f"Run {index} " + ("Kasa transport checks" if is_kasa else "loopback fault checks")
-    note = ("Pinned python-kasa legacy TCP transport against a synthetic loopback peer; not physical device or Home Assistant acceptance."
-            if is_kasa else "Synthetic HTTP client on loopback only; not production consumer or device acceptance.")
+    note = ("Pinned python-kasa legacy TCP transport against a synthetic loopback peer."
+            if is_kasa else "Synthetic HTTP client on loopback only.")
     if is_ha:
         label = f"Run {index} Home Assistant coordinator checks"
-        note = "Real Home Assistant coordinator and synthetic Kasa update adapter on loopback; not bundled TP-Link integration or physical device acceptance."
+        note = "Real Home Assistant coordinator and synthetic Kasa update adapter on loopback."
     return f"""<section id="run-{index}" class="report-section" tabindex="-1" aria-labelledby="run-title-{index}">
 <div class="hero"><h2 id="run-title-{index}">Run {index} · {title}</h2><span class="state {status}">{status.upper()}</span></div>
 <p>{note} Execution errors count as non-passing checks.</p>

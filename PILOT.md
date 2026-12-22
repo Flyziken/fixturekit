@@ -102,8 +102,8 @@ Do not share real fixtures, credentials, identifiers, local paths or raw logs.
 
 ## 4. Report back (even if it did not help)
 
-Use [pilot issue #1](https://github.com/FlyzDev/fixturekit/issues/1) or the
-[pilot feedback template](https://github.com/FlyzDev/fixturekit/issues/new?template=pilot-feedback.md).
+Use [pilot issue #1](https://github.com/Flyziken/fixturekit/issues/1) or the
+[pilot feedback template](https://github.com/Flyziken/fixturekit/issues/new?template=pilot-feedback.md).
 A useful response contains:
 
     Workflow:

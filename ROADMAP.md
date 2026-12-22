@@ -126,8 +126,8 @@ until the acceptance criteria are satisfied.
 ## Contribute
 
 Try the [quickstart](QUICKSTART.md) with synthetic inputs, report workflow
-feedback in [pilot issue #1](https://github.com/FlyzDev/fixturekit/issues/1),
-or participate in [independent review #2](https://github.com/FlyzDev/fixturekit/issues/2).
+feedback in [pilot issue #1](https://github.com/Flyziken/fixturekit/issues/1),
+or participate in [independent review #2](https://github.com/Flyziken/fixturekit/issues/2).
 For suspected vulnerabilities, follow [SECURITY.md](SECURITY.md). Never post
 real credentials, raw diagnostics or personal identifiers.
 

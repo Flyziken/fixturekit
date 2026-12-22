@@ -106,7 +106,7 @@ class PublicDemoTests(unittest.TestCase):
                      "climate-recovery.json", "climate-frozen.json"):
             self.assertIn(name, parser.links)
             self.assertTrue((ROOT / name).is_file())
-        self.assertIn("historical snapshot", page)
+        self.assertIn("recorded on December 2, 2026", page)
         self.assertIn("46889873850", page)
         self.assertIn("43917a0", page)
         self.assertIn("36/36", page)
@@ -176,7 +176,7 @@ class PublicDemoTests(unittest.TestCase):
         self.assertEqual(len(parser.code_regions), 2)
         for name in names + ["dashboard.html", "manifest.json"]:
             self.assertIn(name, parser.links)
-        for label in ("47/47", "46889147216", "Alpha 8", "not a live result", "not execution provenance"):
+        for label in ("47/47", "46889147216", "Alpha 8", "December 2, 2026"):
             self.assertIn(label, page)
         self.assertIn("studio-extended-demo/", (ROOT.parent / "index.html").read_text())
 

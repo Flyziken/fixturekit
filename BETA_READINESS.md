@@ -60,8 +60,8 @@ the strength of this document.
    select the consumer scope for a smaller trial, then inspect the dashboard.
 3. Report expected versus observed behavior, environment versions, setup
    time and any manual steps avoided. Share only reviewed synthetic cases.
-   Use [pilot issue #1](https://github.com/FlyzDev/fixturekit/issues/1) for
-   workflow feedback and [review issue #2](https://github.com/FlyzDev/fixturekit/issues/2)
+   Use [pilot issue #1](https://github.com/Flyziken/fixturekit/issues/1) for
+   workflow feedback and [review issue #2](https://github.com/Flyziken/fixturekit/issues/2)
    for technical review. Follow [SECURITY.md](SECURITY.md) for vulnerabilities.
 
 Do not infer independent adoption from this first-party evidence.

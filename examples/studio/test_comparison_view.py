@@ -35,7 +35,7 @@ class ComparisonViewTests(unittest.TestCase):
         self.assertIn("New execution error", output)
         self.assertIn("Not comparable", output)
         self.assertIn("Regression", output)
-        self.assertIn("A 0/0 result is not a pass", output)
+        self.assertIn("0/0 means that no check ran.", output)
         self.assertNotIn(str(DOCS), output)
 
     def test_links_and_offline_markup(self):

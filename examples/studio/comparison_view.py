@@ -58,7 +58,7 @@ def render(result, *, demonstration=False):
 <p class="eyebrow">FixtureKit Studio / offline comparison</p>
 <h1>Compare two report collections</h1><p>Scope: {e(result["scope"])} · Both collections verified against the current viewer.</p>{disclosure}
 <div class="cards"><div class="card"><span>Baseline · {e(result["baseline_status"].upper())}</span><strong>{a["passed"]}/{a["tests"]}</strong><span>Passed / recorded · {a["failed"]} failed · {a["skipped"]} skipped</span></div><div class="card"><span>Current · {e(result["current_status"].upper())}</span><strong>{b["passed"]}/{b["tests"]}</strong><span>Passed / recorded · {b["failed"]} failed · {b["skipped"]} skipped</span></div></div>
-<p>Recorded check totals may differ when setup stops execution. A 0/0 result is not a pass.</p>
+<p>0/0 means that no check ran.</p>
 <h2>Report changes</h2><p id="table-hint">On narrow screens, focus the table region and use the arrow keys to scroll.</p>
 <div class="scroll" role="region" aria-label="Report comparison" aria-describedby="table-hint" tabindex="0"><table aria-label="Report comparison"><thead><tr><th scope="col">Report</th><th scope="col">Baseline</th><th scope="col">Current</th><th scope="col">Transition</th><th scope="col">Passed / recorded</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
 <h2>Changed observations</h2>{details}

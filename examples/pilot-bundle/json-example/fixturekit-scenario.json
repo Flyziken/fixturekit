@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "source_kind": "json-directory",
+  "scenario": "pilot-json-thermostat",
+  "fixture_root": ".",
+  "audit": true,
+  "steps": [
+    {
+      "file": "poll_1.json",
+      "advance_ms": 0,
+      "extract_path": "device",
+      "expected": {
+        "status": "online",
+        "temperature": 20.5,
+        "mode": "heat"
+      }
+    },
+    {
+      "file": "poll_2.json",
+      "advance_ms": 5000,
+      "extract_path": "device",
+      "expected": {
+        "status": "online",
+        "temperature": 21.5,
+        "mode": "heat"
+      },
+      "expect_transition": "changed"
+    }
+  ]
+}

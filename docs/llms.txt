@@ -2,7 +2,7 @@
 
 > Local-first, open-source Python CLI and library for Home Assistant and IoT integration test fixtures. Published alpha 10, Python 3.9+, Apache-2.0.
 
-Explicit allowlist JSON projection, strict optional fields, Tuya diagnostics conversion, heuristic sensitive-data linting, pytest, pre-commit and GitHub Actions. No runtime dependencies. Alpha 8 added bounded file and JSON processing and lower audit resource use. Alpha 9 improves enum projection efficiency. Alpha 10 adds scoped HAR header/cookie audit and case-insensitive pre-commit extensions.
+Explicit allowlist JSON projection, strict optional fields, Tuya diagnostics conversion, sensitive-data linting, pytest, pre-commit and GitHub Actions. No runtime dependencies. Alpha 8 added bounded file and JSON processing and lower audit resource use. Alpha 9 improves enum projection efficiency. Alpha 10 adds scoped HAR header/cookie audit and case-insensitive pre-commit extensions.
 
 ## Documentation
 

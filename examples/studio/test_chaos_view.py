@@ -17,7 +17,7 @@ class ChaosViewTests(unittest.TestCase):
         output = render_many([climate_report(), report()])
         self.assertIn("Loopback pilot", output)
         self.assertIn("Run 2 loopback fault checks", output)
-        self.assertIn("not production consumer", output)
+        self.assertIn("Synthetic HTTP client on loopback only.", output)
 
     def test_failure_and_error_are_not_pass(self):
         for status in ("fail", "error"):
@@ -66,7 +66,7 @@ class ChaosViewTests(unittest.TestCase):
         output = render_many([report(), value])
         self.assertIn("Home Assistant coordinator resilience", output)
         self.assertIn("Run 2 Home Assistant coordinator checks", output)
-        self.assertIn("not bundled TP-Link integration", output)
+        self.assertIn("synthetic Kasa update adapter on loopback.", output)
         value["cases"][-1]["status"] = "error"
         value["status"] = "error"
         self.assertEqual(report_counts(value)["failed"], 1)

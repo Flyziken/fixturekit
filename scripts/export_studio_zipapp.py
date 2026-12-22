@@ -9,6 +9,8 @@ import zipfile
 from export_studio_portable import ROOT, members
 
 DOWNLOAD = ROOT / "docs/downloads/fixturekit-studio-offline-p1.pyz"
+# Digest of the published P1 application. Its bytes stay fixed while the source moves on.
+P1_SHA256 = "d0777aa3bdfa7af1d38430edd810224fbbdcf17aec1b07e1c5e78c576ee10e0e"
 
 LAUNCHER = """import sys
 import tempfile
@@ -81,17 +83,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
-    with tempfile.TemporaryDirectory() as tmp:
-        path = Path(tmp) / "studio.pyz"
-        export(path)
-        raw = path.read_bytes()
-    checksum = (hashlib.sha256(raw).hexdigest() + "  " + DOWNLOAD.name + "\n").encode("ascii")
+    if args.write:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "studio.pyz"
+            export(path)
+            raw = path.read_bytes()
+    else:
+        raw = DOWNLOAD.read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    checksum = (digest + "  " + DOWNLOAD.name + "\n").encode("ascii")
     sidecar = DOWNLOAD.with_suffix(".pyz.sha256")
     if args.write:
         DOWNLOAD.write_bytes(raw)
         sidecar.write_bytes(checksum)
-    elif DOWNLOAD.read_bytes() != raw or sidecar.read_bytes() != checksum:
-        parser.exit(2, "Single-file Studio archive differs from exporter.\n")
+    elif digest != P1_SHA256 or sidecar.read_bytes() != checksum:
+        parser.exit(2, "Single-file Studio archive differs from the published P1.\n")
     print(checksum.decode("ascii").strip())
 
 

@@ -40,10 +40,9 @@ def render(result, *, demonstration=False):
                           f'<h3 id="title-{i}">{e(r["title"])}</h3><ul>{items}</ul>'
                           '<a href="#top">Back to overview</a></section>')
     details = "".join(groups) or "<p>No recorded case or stage status transitions.</p>"
-    disclosure = ('<p class="notice"><strong>Authored demonstration, not execution evidence.</strong> '
-                  'The baseline is a historical passing collection; the current input was intentionally modified.</p>'
+    disclosure = ('<p class="notice"><strong>Authored example.</strong> '
+                  'The current collection was modified to show a failure and an error.</p>'
                   if demonstration else "")
-    limitations = "".join(f"<li>{e(s)}</li>" for s in result["limitations"])
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
@@ -63,5 +62,5 @@ def render(result, *, demonstration=False):
 <h2>Report changes</h2><p id="table-hint">On narrow screens, focus the table region and use the arrow keys to scroll.</p>
 <div class="scroll" role="region" aria-label="Report comparison" aria-describedby="table-hint" tabindex="0"><table aria-label="Report comparison"><thead><tr><th scope="col">Report</th><th scope="col">Baseline</th><th scope="col">Current</th><th scope="col">Transition</th><th scope="col">Passed / recorded</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
 <h2>Changed observations</h2>{details}
-<footer><strong>Interpretation limits</strong><ul>{limitations}</ul>Local comparison only. No network, scripts or test execution.</footer>
+<footer>FixtureKit · Apache-2.0 · Flyz</footer>
 </main></body></html>"""

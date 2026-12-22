@@ -39,20 +39,20 @@ footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);font-si
 <p>Expected rejection and conversion-error cases can count as passed when the observed behavior matches the reviewed expectation.</p></section>
 <section><h2>Recorded evidence</h2>
 <p>Source revision <code>43917a0</code> · <a href="https://github.com/FlyzDev/fixturekit/actions/runs/46889873850">GitHub Actions run 46889873850</a> · <a href="manifest.json">Collection manifest and SHA-256 checksums</a>.</p>
-<p>The Alpha 8 collection was downloaded from the Linux all-scope job, which used the default hash-checked HA candidate mode. All five report/dashboard files and the canonical manifest were verified before copying. Earlier Alpha 7 snapshots remain in repository history. This is a historical snapshot, not a live result, independent review or proof of universal device compatibility. The dashboard has no JavaScript or remote assets.</p></section>
+<p>The Alpha 8 collection was downloaded from the Linux all-scope job, which used the default hash-checked HA candidate mode. All five report/dashboard files and the canonical manifest were verified before copying. Earlier Alpha 7 snapshots remain in repository history. The dashboard has no JavaScript or remote assets.</p></section>
 <section><h2>Re-create this report locally</h2>
 <p>From a trusted source checkout, with Python 3.9+ only (no uv, Home Assistant or optional packages), re-collect the recorded reports:</p>
 <pre tabindex="0" role="region" aria-label="Commands to re-create the recorded report">git clone https://github.com/FlyzDev/fixturekit.git
 cd fixturekit
 python -m examples.studio.collect_reports --demo --output-dir studio-demo-local</pre>
-<p>Open <code>studio-demo-local/dashboard.html</code>. This validates and renders existing data; it does not execute tests. Use a new output directory each time.</p></section>
+<p>Open <code>studio-demo-local/dashboard.html</code>. This validates and renders the recorded data. Use a new output directory each time.</p></section>
 <section><h2>Run your own synthetic trial</h2>
-<p>Studio remains a source-checkout experiment, separate from the published alpha wheel. With Python, Git and uv installed (and a native compiler on Linux/macOS):</p>
+<p>Studio runs from a source checkout. With Python, Git and uv installed (and a native compiler on Linux/macOS):</p>
 <pre tabindex="0" role="region" aria-label="Commands to run a synthetic trial">git clone https://github.com/FlyzDev/fixturekit.git
 cd fixturekit
 python3 -m examples.studio.run_all --check --scope consumers
 python3 -m examples.studio.run_all --scope consumers --output-dir studio-first-run</pre>
-<p>Open <code>studio-first-run/collection/dashboard.html</code> after the run. Setup needs public dependency downloads. Use only trusted code and synthetic data. <a href="https://github.com/FlyzDev/fixturekit/blob/main/examples/studio/README.md">Studio instructions and limitations</a>.</p>
-<p><a href="https://github.com/FlyzDev/fixturekit/issues/1">Share synthetic workflow feedback</a> · <a href="https://github.com/FlyzDev/fixturekit/blob/main/BETA_READINESS.md">Beta readiness</a></p></section>
-<footer>FixtureKit experimental alpha. Not a live device control service, privacy guarantee or independent endorsement.</footer>
+<p>Open <code>studio-first-run/collection/dashboard.html</code> after the run. Setup needs public dependency downloads. Use only trusted code and synthetic data. <a href="https://github.com/FlyzDev/fixturekit/blob/main/examples/studio/README.md">Studio instructions</a>.</p>
+<p><a href="https://github.com/FlyzDev/fixturekit/issues/1">Share synthetic workflow feedback</a></p></section>
+<footer>FixtureKit · Apache-2.0 · Flyz</footer>
 </main></body></html>

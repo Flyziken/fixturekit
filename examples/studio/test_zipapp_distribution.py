@@ -48,4 +48,5 @@ class ZipappTests(unittest.TestCase):
             self.assertFalse((root / "never").exists())
             for name, demo in (("baseline", "studio-demo"), ("current", "studio-attention-demo")):
                 for path in (root / name).iterdir():
-                    self.assertEqual(path.read_bytes(), (ROOT / "docs" / demo / path.name).read_bytes())
+                    with zipfile.ZipFile(APP) as archive:
+                        self.assertEqual(path.read_bytes(), archive.read("docs/" + demo + "/" + path.name))

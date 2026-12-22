@@ -7,10 +7,9 @@ import tempfile
 import zipfile
 
 from export_studio_portable import ROOT
-from export_studio_zipapp import DOWNLOAD as P1
+from export_studio_zipapp import DOWNLOAD as P1, P1_SHA256
 
 DOWNLOAD = ROOT / "docs/downloads/fixturekit-studio-desktop-p2.pyz"
-P1_SHA256 = "d0777aa3bdfa7af1d38430edd810224fbbdcf17aec1b07e1c5e78c576ee10e0e"
 MODULES = ("desktop", "desktop_history", "desktop_workspace")
 LIMIT = 256 * 1024
 

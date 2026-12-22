@@ -278,7 +278,7 @@ def render_many(reports):
                 f'<span class="state {status}">{status.upper()}</span></div></li>'
             )
         warning = attention_panel(reports)
-        navigation = warning + '<nav aria-label="Report navigation"><h2>Runs</h2><ol class="run-grid">' + "".join(cards) + '</ol><p class="muted">Runs follow input order, not verified chronological order. Repeated reports count separately.</p></nav>'
+        navigation = warning + '<nav aria-label="Report navigation"><h2>Runs</h2><ol class="run-grid">' + "".join(cards) + '</ol><p class="muted">Runs follow input order. Repeated reports count separately.</p></nav>'
     if overall == "pass":
         verdict = "All supplied reports passed their checks."
     elif overall == "fail":
@@ -321,7 +321,7 @@ footer{{margin-top:28px;color:var(--muted);font-size:13px}}.back-top{{display:in
 <div class="hero"><h1 id="overview-title">{title}</h1><span class="state {overall}">{overall.upper()}</span></div>
 <p>{intro}</p></header>
 <div class="metrics">{metrics}</div>{overview}{navigation}{sections}
-<footer>Local rendering of supplied report data. This viewer does not run tests, verify report provenance, or contact a server. Expected rejections are matched observations, not device operations. <a class="back-top" href="#top">Back to overview</a></footer>
+<footer>Local rendering of supplied report data. Expected rejections are matched observations. <a class="back-top" href="#top">Back to overview</a></footer>
 </main></body></html>"""
 
 

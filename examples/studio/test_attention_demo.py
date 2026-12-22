@@ -24,7 +24,7 @@ class AttentionDemoTests(unittest.TestCase):
 
     def test_explicit_disclosure_and_navigation(self):
         page = (ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertIn("authored examples, not newly executed tests", page)
+        self.assertIn("The failure and error below are authored examples.", page)
         self.assertIn("../studio-demo/", page)
         self.assertIn("studio-attention-demo/", (ROOT.parent / "index.html").read_text())
         output = (ROOT / "dashboard.html").read_text(encoding="utf-8")

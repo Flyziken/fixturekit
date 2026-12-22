@@ -1,17 +1,16 @@
 # IoT FixtureKit
 
-**Experimental local-first tooling for converting IoT diagnostics into
-reproducible test fixtures.** The core runs offline, with no telemetry or automatic uploads. Optional lab setup can fetch public dependencies and source checkouts.
+**FixtureKit is a developer tool that checks local test fixtures and can turn a
+Tuya diagnostics download into a fixture to review.** The core runs offline, with no telemetry or automatic uploads. Optional lab setup can fetch public dependencies and source checkouts.
 
 Home Assistant integration authors frequently need real device behavior to
 write regression tests. Different projects maintain their own diagnostic-to-fixture
-workflows. This experiment tests whether an explicit projection engine can reduce
-that maintenance without replacing their existing protocol libraries or tests.
+workflows. FixtureKit projects a response with an explicit policy and works next to
+their existing protocol libraries and tests.
 
-**Alpha preview (0.1.0a10).** Independent security review is pending.
-No privacy certification or upstream endorsement is claimed.
+Current release: 0.1.0a10.
 
-## Install the published alpha
+## Install
 
 In a virtual environment (Python 3.9+):
 
@@ -27,7 +26,7 @@ Both distribution hashes match the published GitHub release.
 
 ## Start here
 
-See [current product status](PROJECT_STATUS.md) for tested capabilities, limitations and next priorities.
+See [current product status](PROJECT_STATUS.md) for tested capabilities and next priorities.
 
 Choose a workflow rather than installing every optional engine:
 
@@ -39,18 +38,18 @@ Choose a workflow rather than installing every optional engine:
 | Prepare a Tuya test fixture | [Tuya contributor guide](https://flyzdev.github.io/fixturekit/tuya-contributor/) |
 | Add fixture checks to CI | [Mixed-profile starter ZIP](https://flyzdev.github.io/fixturekit/downloads/fixturekit-mixed-starter-a9.zip) |
 | Replay failure and recovery in my tests | [Response replay starter ZIP](https://flyzdev.github.io/fixturekit/downloads/fixturekit-response-replay-a9.zip) |
-| Author and run synthetic device scenarios | [Scenario Preview P2 ZIP](https://flyzdev.github.io/fixturekit/downloads/fixturekit-scenario-preview-p2.zip) / [Setup and limitations](examples/scenario/PORTABLE.md) (P2 fixes unsaved-step loss on close; [historical P1](https://flyzdev.github.io/fixturekit/downloads/fixturekit-scenario-preview-p1.zip)) |
+| Author and run synthetic device scenarios | [Scenario Preview P2 ZIP](https://flyzdev.github.io/fixturekit/downloads/fixturekit-scenario-preview-p2.zip) / [Setup](examples/scenario/PORTABLE.md) ([earlier P1](https://flyzdev.github.io/fixturekit/downloads/fixturekit-scenario-preview-p1.zip)) |
 | Inspect Studio reports | [Recorded demo](https://flyzdev.github.io/fixturekit/studio-demo/) |
 
 See the [current quickstart](https://github.com/FlyzDev/fixturekit/blob/main/QUICKSTART.md) for a first audit without Git or uv, then the bundled consumer demo; see [CONTRIBUTING.md](CONTRIBUTING.md) for pilot feedback.
-Inspect the [recorded Studio demo](https://flyzdev.github.io/fixturekit/studio-demo/) before installing anything. It contains four synthetic reports from a completed first-party CI run, not live results. The separate [extended demo](https://flyzdev.github.io/fixturekit/studio-extended-demo/) records 47 checks from a first-party Linux CI execution with hash-checked HA candidates, including optional network pilots.
+Inspect the [recorded Studio demo](https://flyzdev.github.io/fixturekit/studio-demo/) before installing anything. It contains four synthetic reports from a completed first-party CI run. The separate [extended demo](https://flyzdev.github.io/fixturekit/studio-extended-demo/) records 47 checks from a first-party Linux CI execution with hash-checked HA candidates, including optional network pilots.
 
 See the [public roadmap](ROADMAP.md) and [beta readiness gates](BETA_READINESS.md) for current priorities and release criteria. The [compatibility contract](COMPATIBILITY.md) describes current formats and migration discipline; the [threat model](THREAT_MODEL.md) explains trust and resource boundaries.
 Try the optional [offline HTTP replay example](examples/replay/README.md) with VCR.py.
 See also the optional [DeepDiff comparison example](examples/diff/README.md)
 and [disposable Home Assistant virtual-device lab](examples/ha-lab/README.md).
 The [shared climate scenarios](examples/scenario/README.md) combines
-these engines in two experimental workflows: unavailable/recovery and frozen sensor/recovery.
+these engines in two workflows: unavailable/recovery and frozen sensor/recovery.
 Run the bundled lab with [one command](examples/scenario/README.md#run-the-lab-in-one-command) and get a structured JSON report.
 Run the four supported synthetic observations and generate a combined dashboard with the [Studio unified runner](examples/studio/README.md#run-the-complete-studio-catalog). Optional Studio setup fetches pinned public sources and dependencies; the core remains offline.
 For real loopback TCP faults, see the optional [Toxiproxy network chaos pilot](examples/network-chaos/README.md).
@@ -70,32 +69,23 @@ values. Numbers require explicit bounds. Invalid input is rejected.
 The complete projection policy is validated before use, even for empty arrays.
 Policies are limited to 64 nested levels and 10,000 rules.
 The projection engine additionally limits a projection to 200,000 emitted JSON
-values across all containers, including repeated input references. This is
-a node-count limit, not a byte-size or execution-time guarantee.
+values across all containers, including repeated input references.
 The CLI also limits serialized ASCII JSON to 8 MiB, including
-the logical final newline. It rejects oversized output before writing. These
-defensive limits are not a complete memory or time isolation guarantee.
+the logical final newline. It rejects oversized output before writing.
 The output is versioned and deterministic.
 
-## Important security boundary
+## Before you share a fixture
 
-This is NOT a complete anonymizer, secret scanner, or privacy guarantee.
-A poorly designed policy can retain sensitive values, keys or measurements.
-Review policy semantics and output locally before sharing. Do not commit raw
-diagnostics, credentials, real device identifiers or customer data. No live
-device adapters are implemented yet. All examples are synthetic.
+A clean result does not mean that all personal data is gone.
+All examples in this repository are synthetic.
 
 ## Pilot validation
 
 [Try one existing integration test](PILOT.md) and compare the outcome with your existing workflow. Negative or partial feedback is welcome.
 
-Start with maintainer-approved, narrowly scoped adapters for existing fixture
-workflows. Do not request upstream adoption until compatibility and maintenance
-benefit have been demonstrated. Research notes are maintained separately in the repository.
+## Fixture audit
 
-## Fixture audit (experimental)
-
-Run on an already-reviewed candidate fixture, not as a replacement for redaction:
+Run it on a candidate fixture:
 
     PYTHONPATH=src python3 -m iot_fixturekit.audit --profile tuya examples/synthetic-tuya-fixture.json
 
@@ -103,23 +93,19 @@ Generic mode checks JSON/HAR structures and plain-text patterns (including XML).
 Tuya mode additionally checks selected requirements documented by Tuya Device
 Handlers. Reports contain file ordinals, rule IDs and line numbers (0 for JSON
 structural checks), not paths or matched values. Exit 0 means no findings, 1
-means findings, 2 means an input error. A clean result does NOT certify privacy.
-Unknown secrets, encoded strings, device identifiers and context-specific
-sensitive measurements may remain. Generic mode does not parse XML or JSONL
-structurally. No upstream adoption is claimed.
+means findings, 2 means an input error. Generic mode reads XML and JSONL as
+plain text.
 
 **Since Alpha 10:** files ending in `.har` (case-insensitive)
 also check selected request/response header records (Authorization,
 Proxy-Authorization, Cookie, Set-Cookie and X-API-Key) and cookie values in
 `log.entries`. Only the existing exact string masks are accepted. Findings
 use fixed rule IDs and structural line 0. Malformed recognized header/cookie
-lists or records fail as invalid input. This is not full HAR validation;
-query parameters, bodies, arbitrary header names and cookie names still
-require manual review. Published Alpha 9 does not include these checks.
+lists or records fail as invalid input.
 
-## Tuya diagnostics adapter (experimental)
+## Tuya diagnostics adapter
 
-Create a **local review candidate**, not a publication-ready fixture:
+Create a local candidate to review:
 
     mkdir -p raw/review
     PYTHONPATH=src python3 -m iot_fixturekit.tuya examples/synthetic-tuya-diagnostics.json --output-dir raw/review
@@ -129,9 +115,8 @@ it selects the diagnostics data object, drops account-specific root keys,
 blanks device_info, preserves functional datapoints and preserves the case of
 the product ID. Filename components are restricted to safe alphanumeric forms.
 The candidate is audited before writing, created with exclusive access (no
-overwrite) and restrictive POSIX permissions. Review every field manually
-before sharing; unknown datapoints, device names, timestamps and encoded values
-may still contain personal data. The CLI never prints candidate values.
+overwrite) and restrictive POSIX permissions. The CLI never prints candidate
+values.
 Exit 1 indicates audit findings; exit 2 indicates invalid input or write failure.
 The ignored raw/ folder is recommended for private local work.
 
@@ -188,10 +173,9 @@ Alpha 10 selects mixed-case extensions by default; the explicit pattern document
 See the [pre-commit quickstart](QUICKSTART.md#check-fixtures-before-committing)
 for installation, targeted execution and expected results. Restrict the file
 pattern to reviewed fixture directories; use separate hooks with
-`args: [--profile, tuya]` where appropriate. No findings is not a privacy
-guarantee, and a hook is not a substitute for human review.
+`args: [--profile, tuya]` where appropriate.
 
-## Project-specific placeholder policies (experimental)
+## Project-specific placeholder policies
 
 Some libraries intentionally preserve synthetic MAC addresses in test fixtures.
 Use an explicitly reviewed JSON policy, such as
@@ -210,19 +194,17 @@ select object keys. No wildcard or regex exemptions, no credential-rule
 exemptions, and no exemption of object keys or Tuya structural checks.
 Policies are opt-in; the Tuya conversion CLI retains its original strict audit.
 Text formats do not accept policies. Keep policy files human-reviewed and use
-only known synthetic values, never actual device addresses. A policy is not
-evidence that a fixture is safe to publish.
+only known synthetic values, never actual device addresses.
 
 Audit inputs are limited to 8 MiB per file, 64 nested path segments and
 200,000 visited JSON nodes (including object keys). The JSON audit rejects
 non-finite numbers, unsupported Python values and unpaired Unicode surrogates.
-These are defensive limits, not a complete resource-isolation guarantee.
 
 Text audit additionally limits input to 8,388,608 characters and output to
 4,096 distinct line/rule findings per audit_text call. Exceeding a limit
 is an input error, never a clean scan. Email and JWT matching starts at
 token boundaries to avoid repeatedly scanning long runs of punctuation
-or token characters. These heuristics can miss unusual or embedded values.
+or token characters.
 
 ## License
 
@@ -234,13 +216,12 @@ A generated synthetic fixture was successfully loaded by the pinned upstream
 Tuya Device Handlers test helper using the published alpha. See
 [the reproducible pilot](examples/pilot/TUYA.md) for the exact scope and checks.
 
-## Overkiz profile (experimental)
+## Overkiz profile
 
 The opt-in JSON profile checks selected exact state names for unmasked
 values, including serial numbers, network identifiers and HomeKit setup
 states. It recognizes limited mask-only strings and explicit redaction
-placeholders; it does not validate all Overkiz fields or prove privacy.
-Use the upstream obfuscator first. Generic mode is unchanged.
+placeholders. Use the upstream obfuscator first. Generic mode is unchanged.
 
     iot-fixture-audit --profile overkiz tests/fixtures/setup/device.json
 
@@ -251,14 +232,13 @@ semantic state findings. This profile was introduced in alpha 2.
 ## Overkiz post-obfuscation pilot
 
 The published alpha was tested as an additional non-mutating check after
-the pinned pyoverkiz obfuscator. See [the pilot and its known gap](examples/pilot/OVERKIZ.md).
+the pinned pyoverkiz obfuscator. See [the pilot](examples/pilot/OVERKIZ.md).
 
 ## Synthetic consumer pilot
 
 The examples/pilot directory illustrates a fixture convention used by a
 device library: a fixed synthetic Wi-Fi MAC placeholder at status.wifi.mac.
-The example is independently constructed, incomplete and not an upstream
-fixture or a compatibility guarantee.
+The example is independently constructed.
 
 After installing the package in a separate project, a JSON-only pre-commit
 hook can pass the checked-in policy path as an argument:
@@ -283,21 +263,17 @@ than replaces, device-library redactors. See the four pilot integration tests.
 
 The opt-in `kasa` profile checks selected pairing-related fields after upstream
 masking. See the [synthetic pilot and compatibility evidence](examples/pilot/KASA.md).
-No comprehensive device schema or privacy
-guarantee is claimed.
 
 ### PyISYox response pilot
 
 The opt-in `pyisyox` profile checks whether the upstream-sensitive
 `ssl` JSON field has been masked. See the [synthetic pilot](examples/pilot/PYISYOX.md).
-Generic checks and manual review
-remain necessary.
 
 ### Plugwise XML pilot
 
 The opt-in `plugwise` profile checks documented XML placeholder values
 using bounded XML parsing. See the [synthetic pilot](examples/pilot/PLUGWISE.md).
-Keep upstream checks and manual review.
+It runs next to your upstream checks.
 
 ## Optional projection fields (alpha 5)
 
@@ -316,10 +292,8 @@ See [mixed-event example](examples/pilot/MIXED_EVENTS.md). This extension is ava
 A narrow additional rule detects nonempty username/password authorities in
 HTTP(S), RTSP(S), MQTT(S), Tapo, FTP(S) and SFTP URLs. Findings report only
 the rule identifier and location; no matched URI or credential is printed.
-This is a bounded heuristic, not a URL parser or complete secret scanner.
-It does not cover arbitrary schemes, query-string credentials, username-only
-authorities or every unusual encoding. Available in released alpha 6.
+Available since alpha 6.
 
 ## Documentation index
 
-[Plain-text documentation index](llms.txt) with links to released features, examples and limitations.
+[Plain-text documentation index](llms.txt) with links to released features and examples.

@@ -2,7 +2,7 @@
 
 > Local-first, open-source Python CLI and library for Home Assistant and IoT integration test fixtures. Published alpha 10, Python 3.9+, Apache-2.0.
 
-Explicit allowlist JSON projection, strict optional fields, Tuya diagnostics conversion, heuristic sensitive-data linting, pytest, pre-commit and GitHub Actions. No runtime dependencies. Not an automatic anonymizer, comprehensive secret scanner or privacy guarantee. Review policies and use synthetic data. Alpha 8 added bounded file and JSON processing and lower audit resource use. Alpha 9 improves enum projection efficiency. Alpha 10 adds scoped HAR header/cookie audit and case-insensitive pre-commit extensions.
+Explicit allowlist JSON projection, strict optional fields, Tuya diagnostics conversion, heuristic sensitive-data linting, pytest, pre-commit and GitHub Actions. No runtime dependencies. Alpha 8 added bounded file and JSON processing and lower audit resource use. Alpha 9 improves enum projection efficiency. Alpha 10 adds scoped HAR header/cookie audit and case-insensitive pre-commit extensions.
 
 ## Documentation
 
@@ -20,16 +20,16 @@ Explicit allowlist JSON projection, strict optional fields, Tuya diagnostics con
 - [Tapo first-party example](https://github.com/FlyzDev/tapo-s200b-h200-homeassistant#fixturekit-powered-event-regression-tests)
 - [Security reporting](https://github.com/FlyzDev/fixturekit/security/advisories/new)
 
-- [Recorded Studio demo](https://flyzdev.github.io/fixturekit/studio-demo/) (first-party synthetic CI snapshot, not live results; source-checkout tooling separate from the published package)
+- [Recorded Studio demo](https://flyzdev.github.io/fixturekit/studio-demo/) (recorded synthetic CI run)
 
 - [Portable switch replay example](https://flyzdev.github.io/fixturekit/downloads/fixturekit-switch-replay-a8.zip) (Python 3.12; nine local synthetic consumer checks, no Home Assistant)
-- [Independent evaluation guide](https://github.com/FlyzDev/fixturekit/blob/main/REVIEW_GUIDE.md) (independent feedback pending; beta HOLD)
+- [Independent evaluation guide](https://github.com/FlyzDev/fixturekit/blob/main/REVIEW_GUIDE.md)
 
 - [Portable mixed-profile starter](https://flyzdev.github.io/fixturekit/downloads/fixturekit-mixed-starter-a9.zip) ([SHA-256](https://flyzdev.github.io/fixturekit/downloads/fixturekit-mixed-starter-a9.zip.sha256); four synthetic groups, Python 3.12, hash-pinned published Alpha 9)
 
 - [Portable response replay starter](https://flyzdev.github.io/fixturekit/downloads/fixturekit-response-replay-a9.zip) ([SHA-256](https://flyzdev.github.io/fixturekit/downloads/fixturekit-response-replay-a9.zip.sha256); Python 3.12, four local checks, only published Alpha 9 dependency)
 
-- [Studio failure demonstration](https://flyzdev.github.io/fixturekit/studio-attention-demo/) (intentionally modified synthetic reports, not execution evidence)
+- [Studio failure demonstration](https://flyzdev.github.io/fixturekit/studio-attention-demo/) (example of a failing report)
 
 - [Studio Offline P1](https://flyzdev.github.io/fixturekit/downloads/fixturekit-studio-offline-p1.zip) ([SHA-256](https://flyzdev.github.io/fixturekit/downloads/fixturekit-studio-offline-p1.zip.sha256); portable Python 3.9+ offline viewer, comparison, history and summaries; live execution excluded)
 
@@ -42,4 +42,4 @@ Explicit allowlist JSON projection, strict optional fields, Tuya diagnostics con
 - [Tuya contributor guide](https://flyzdev.github.io/fixturekit/tuya-contributor/) (synthetic-only workflow, source, checksum, three-platform results and voluntary feedback)
 
 - [Scenario Preview P2](https://flyzdev.github.io/fixturekit/downloads/fixturekit-scenario-preview-p2.zip) ([SHA-256](https://flyzdev.github.io/fixturekit/downloads/fixturekit-scenario-preview-p2.zip.sha256); source-only Python 3.12, hash-pinned Alpha 10, climate/switch regression and optional Tk editor; package access required for setup)
-- [Historical Scenario Preview P1](https://flyzdev.github.io/fixturekit/downloads/fixturekit-scenario-preview-p1.zip) ([SHA-256](https://flyzdev.github.io/fixturekit/downloads/fixturekit-scenario-preview-p1.zip.sha256); unchanged for pinned consumers; save before closing its editor)
+- [Earlier Scenario Preview P1](https://flyzdev.github.io/fixturekit/downloads/fixturekit-scenario-preview-p1.zip) ([SHA-256](https://flyzdev.github.io/fixturekit/downloads/fixturekit-scenario-preview-p1.zip.sha256); for pinned consumers)

@@ -8,10 +8,8 @@ What real fixture workflow does this change improve?
 - [ ] Tests cover the relevant accepted and rejected inputs.
 - [ ] Examples contain only synthetic or explicitly authorized reviewed data.
 - [ ] No raw diagnostics, credentials or private device identifiers are included.
-- [ ] Documentation describes limitations and does not claim privacy certification.
 
 ## Additional context
 
-Describe compatibility changes, known limitations, and any relevant
-AI assistance. Do not include real device data. Use private vulnerability
+Describe compatibility changes and any relevant AI assistance. Do not include real device data. Use private vulnerability
 reporting for suspected security issues.

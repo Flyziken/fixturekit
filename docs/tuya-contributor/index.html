@@ -29,7 +29,7 @@ pre:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 <body><main>
 <nav aria-label="Breadcrumb"><a href="../">FixtureKit</a> / Tuya contributor</nav>
 <header>
-<div class="kicker">Open source · Experimental Alpha 9</div>
+<div class="kicker">Open source · Alpha 9</div>
 <h1>Prepare a Tuya test fixture locally</h1>
 <p>Turn a synthetic Home Assistant diagnostics example into a local candidate for review before adding it to integration tests. Keep your existing Tuya Device Handlers checks. This is not an official Home Assistant or Tuya tool.</p>
 <div class="links"><a class="primary" href="../downloads/fixturekit-tuya-contributor-a9.zip">Download starter (21.8 KB)</a><a href="../downloads/fixturekit-tuya-contributor-a9.zip.sha256">SHA-256</a><a href="https://github.com/FlyzDev/fixturekit/tree/main/examples/tuya-contributor">Review source</a></div>
@@ -49,11 +49,11 @@ mkdir tuya-review
 <p>Expected: a new <code>cz_DemoPlug01.json</code> and a candidate-written message. Repeat to see overwrite rejection (exit 2). Try <code>diagnostic-rejected.json</code> in a new empty review directory: exit 1, no output.</p>
 </section>
 <section><h2>What the helper adds</h2>
-<p>Extracts the data object, removes three excluded root keys, normalizes device_info, validates the filename and checks the four required media/alarm masks. It rejects a failed check rather than silently rewriting media values. Unknown sensitive fields can remain.</p>
-<p>See the <a href="https://github.com/home-assistant-libs/tuya-device-handlers/blob/72a24cb344e8ba2abb507f601d5fb48c72d64f51/README.md#contributing-your-quirk">upstream contributor instructions at the reviewed revision</a>. Keep the actual upstream tests and manual review.</p></section>
-<section><h2>Evidence and limitations</h2>
-<p><a href="https://github.com/FlyzDev/fixturekit/actions/runs/46945051851">Windows, Linux and macOS tests</a> passed. A first-party synthetic candidate loaded through the pinned upstream loader. In <a href="https://github.com/FlyzDev/fixturekit/blob/main/examples/tuya-contributor/MEASUREMENTS.md">30 paired local timing trials</a>, clean outputs matched; the helper added about 13 ms to the median machine runtime. No human maintenance savings or independent adoption is established.</p>
-<p class="note">Synthetic inputs only for this trial. Do not upload raw diagnostics, credentials or identifiers. A clean result is not a privacy guarantee.</p></section>
+<p>Extracts the data object, removes three excluded root keys, normalizes device_info, validates the filename and checks the four required media/alarm masks. It rejects a failed check rather than silently rewriting media values.</p>
+<p>See the <a href="https://github.com/home-assistant-libs/tuya-device-handlers/blob/72a24cb344e8ba2abb507f601d5fb48c72d64f51/README.md#contributing-your-quirk">upstream contributor instructions at the reviewed revision</a>.</p></section>
+<section><h2>Test results</h2>
+<p><a href="https://github.com/FlyzDev/fixturekit/actions/runs/46945051851">Windows, Linux and macOS tests</a> passed. A first-party synthetic candidate loaded through the pinned upstream loader. In <a href="https://github.com/FlyzDev/fixturekit/blob/main/examples/tuya-contributor/MEASUREMENTS.md">30 paired local timing trials</a>, clean outputs matched; the helper added about 13 ms to the median machine runtime.</p>
+<p class="note">Use synthetic inputs for this trial.</p></section>
 <section><h2>Would this help your test workflow?</h2>
 <p><a href="https://github.com/FlyzDev/fixturekit/blob/main/examples/tuya-contributor/MAINTAINER_TRIAL.md">Voluntary evaluation</a>: compare with your current workflow or a small local script. Negative feedback is useful. <a href="https://github.com/FlyzDev/fixturekit/issues/1">Report non-sensitive feedback</a> or <a href="https://github.com/FlyzDev/fixturekit/security/advisories/new">report a suspected vulnerability privately</a>.</p></section>
-</main><footer>FixtureKit · Apache-2.0 · Published Core 0.1.0a9 · Independent review pending. <a href="../">Project overview</a></footer></body></html>
+</main><footer>FixtureKit · Apache-2.0 · Flyz · <a href="../">Project overview</a></footer></body></html>

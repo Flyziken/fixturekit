@@ -1,8 +1,7 @@
 # Try FixtureKit in five minutes
 
-This is an experimental developer utility, not a Home Assistant integration.
-It checks local test fixtures and can convert a Tuya diagnostics download into
-a local review candidate. No account, cloud service or device access required.
+FixtureKit is a developer tool that checks local test fixtures and can turn a
+Tuya diagnostics download into a fixture to review. No account, cloud service or device access required.
 
 ## Choose what you want to do
 
@@ -102,11 +101,7 @@ with tempfile.TemporaryDirectory() as directory:
 Run `python har_demo.py` using the same environment (on Windows without
 activation, use `.\.venv\Scripts\python.exe har_demo.py`). Expect three
 matching outcomes: masked passes, unmasked fails with two fixed rule IDs,
-malformed fails as invalid input. The older Alpha 9 generic JSON audit did
-not detect these particular name/value credential records structurally.
-This is a narrow regression check, not HAR sanitization. Keep existing
-redactors and review query parameters, bodies, URLs and arbitrary headers.
-Never use real captures in a shared trial.
+malformed fails as invalid input. Use synthetic captures in a shared trial.
 
 For a reviewed HAR-only directory in an existing repository, copy the
 [one-file workflow](examples/ci/fixture-audit-har-single.yml) to
@@ -166,8 +161,7 @@ fields. On Windows use the environment executables described above.
 The script refuses to overwrite an existing output. Try a fresh directory
 with power_w set to -1 or "42.5": projection rejects the invalid value
 instead of coercing it. In your own regression test, adapt the policy and
-assert the behavior you intend to preserve. Never treat a clean audit as
-permission to share real device diagnostics.
+assert the behavior you intend to preserve.
 
 ## Try Tuya conversion without cloning
 
@@ -229,10 +223,10 @@ select the last row, change Expected temp. to 24, choose Update, then Run.
 Save new writes a separate file; P2 warns before discarding unsaved changes.
 The editor is optional; the CLI above does not require Tk.
 
-[Setup and limitations](examples/scenario/PORTABLE.md) ·
+[Setup](examples/scenario/PORTABLE.md) ·
 [Voluntary maintainer trial](PILOT.md#try-one-virtual-time-regression).
-P2 is a source bundle, not an installer or a real device simulator. The
-historical P1 archive remains unchanged for pinned consumers.
+P2 is a source bundle. The earlier P1 archive remains available for pinned
+consumers.
 
 ## Continue with bundled examples
 
@@ -266,7 +260,7 @@ Install the released package instead if you do not need a source checkout.
 
     iot-fixture-audit --profile tuya examples/synthetic-tuya-fixture.json
 
-Exit 0 means no findings under these limited rules, not that data is safe to share.
+Exit 0 means no findings.
 
 ## Choose a profile
 
@@ -286,8 +280,8 @@ Try the new profiles with the checked-in synthetic samples:
     iot-fixture-audit --profile plugwise examples/pilot/plugwise-style-domain.xml
 
 Use a separate invocation for each profile. Exit 1 indicates findings;
-exit 2 means an unreadable/invalid input or policy. These profiles complement
-existing redactors, not replace them. Plugwise is XML-only.
+exit 2 means an unreadable/invalid input or policy. Use these profiles next to
+your existing redactors. Plugwise is XML-only.
 
 ## Convert a synthetic diagnostic
 
@@ -438,7 +432,6 @@ For a synthetic trial, use a general JSON sample, the checked-in Tuya
 fixture and the Plugwise sample from the profile table. An empty Tuya
 object fails the Tuya shape rule; the other two hooks skip that file
 when run against it alone. Aliases let you select the intended profile.
-A pass never certifies privacy.
 
 ## Add a CI check
 
@@ -460,7 +453,7 @@ false positives, missed checks, and whether the existing tests still pass.
 
 ## Optional Studio trial (source checkout only)
 
-Inspect the [recorded Studio demo](https://flyzdev.github.io/fixturekit/studio-demo/) before installing anything. It contains four synthetic reports from a completed first-party CI run, not live results.
+Inspect the [recorded Studio demo](https://flyzdev.github.io/fixturekit/studio-demo/) before installing anything. It contains four synthetic reports from a completed first-party CI run.
 
 From a trusted current source checkout, reproduce the recorded dashboard
 using Python 3.9+ alone, without optional dependencies or network access
@@ -468,13 +461,13 @@ after checkout:
 
     python -m examples.studio.collect_reports --demo --output-dir studio-demo-local
 
-Open `studio-demo-local/dashboard.html`. This is report collection,
-not a new test execution. Use `--scope consumers` or `--scope climate`
+Open `studio-demo-local/dashboard.html`. This command collects the recorded
+reports. Use `--scope consumers` or `--scope climate`
 to collect only those recorded reports. Choose a new output directory.
 On Windows, use the Python launcher or executable available on your PATH.
 
 The published alpha wheel installs the core CLI and optional pytest
-integration, not Studio. For the current experimental Studio runner,
+integration. Studio runs from a source checkout. For the Studio runner,
 clone the trusted main-branch source separately from the release-tag
 checkout above. With Git and uv installed (and a native compiler for
 the default Linux/macOS HA candidate mode), run from that checkout:
@@ -489,6 +482,4 @@ four-report catalog (36 checks). The pinned Home Assistant climate lab needs
 Unix-only modules and is not supported on native Windows.
 Setup downloads public dependencies and pinned source; no real devices
 are required. Use a new output directory. See
-[Studio's instructions](examples/studio/README.md) for errors and limitations.
-These are source-checkout experiments, not features promised by the alpha wheel.
-See [beta readiness](BETA_READINESS.md) for outstanding release gates.
+[Studio's instructions](examples/studio/README.md).

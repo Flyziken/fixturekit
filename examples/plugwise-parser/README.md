@@ -1,6 +1,6 @@
 # Offline Plugwise XML consumer pilot
 
-This independent-of-hardware example uses the published plugwise 1.18.0
+This independent-of-hardware example uses the published plugwise 1.17.2
 package (MIT) and FixtureKit Alpha 9. It exercises the actual
 check_heater_central and format_measure utility functions on an authored
 synthetic XML document, not a real device response or full integration.
